@@ -153,7 +153,7 @@ def approve_hospital(request, hospital_id):
         'is_reinstatement': is_reinstatement,
     })
     
-    email_subject = "MedTour Account Reinstated!" if is_reinstatement else "MedTour Application Approved!"
+    email_subject = "TeavelNTreat Account Reinstated!" if is_reinstatement else "TeavelNTreat Application Approved!"
     email_body = f"Your account for {hospital.name} has been successfully reinstated." if is_reinstatement else f"Congratulations! Your application for {hospital.name} has been approved."
     
     send_mail(
@@ -214,7 +214,7 @@ def reject_hospital(request, hospital_id):
         'reason': reason,
     })
     send_mail(
-        "MedTour Application Update",
+        "TeavelNTreat Application Update",
         f"Your application for {hospital.name} has been rejected.",
         settings.DEFAULT_FROM_EMAIL,
         [hospital.user.email],
@@ -280,7 +280,7 @@ def suspend_hospital(request, hospital_id):
         'reason': reason,
     })
     send_mail(
-        "MedTour Account Status Update",
+        "TeavelNTreat Account Status Update",
         f"Your account for {hospital.name} has been suspended.",
         settings.DEFAULT_FROM_EMAIL,
         [hospital.user.email],

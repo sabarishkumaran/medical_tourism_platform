@@ -17,7 +17,7 @@ def send_blog_approval_email(request, post):
     if not author.email:
         return
         
-    subject = 'Your MedTour Article has been Published!'
+    subject = 'Your TeavelNTreat Article has been Published!'
     absolute_url = request.build_absolute_uri(post.get_absolute_url())
     
     html_message = render_to_string('blog_approval_email.html', {
@@ -33,7 +33,7 @@ def send_blog_approval_email(request, post):
         send_mail(
             subject,
             plain_message,
-            settings.DEFAULT_FROM_EMAIL if hasattr(settings, 'DEFAULT_FROM_EMAIL') else 'noreply@medtour.com',
+            settings.DEFAULT_FROM_EMAIL if hasattr(settings, 'DEFAULT_FROM_EMAIL') else 'info@thipaksllc.com',
             [author.email],
             html_message=html_message,
             fail_silently=True,

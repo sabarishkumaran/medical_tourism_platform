@@ -435,13 +435,13 @@ def register(request):
                     )
                 
                 # Welcome Email to Hospital
-                welcome_subject = "Welcome to MedTour! Application under Review"
+                welcome_subject = "Welcome to TeavelNTreat! Application under Review"
                 welcome_html = render_to_string('hospital_welcome_email_html.html', {
                     'hospital': hospital
                 })
                 send_mail(
                     welcome_subject, 
-                    f"Welcome to MedTour! Your application for {hospital.name} is currently under review.", 
+                    f"Welcome to TeavelNTreat! Your application for {hospital.name} is currently under review.", 
                     settings.DEFAULT_FROM_EMAIL, 
                     [user.email], 
                     html_message=welcome_html, 
@@ -461,7 +461,7 @@ def register(request):
                 from django.urls import reverse
                 return JsonResponse({'success': True, 'redirect': reverse('home')})
             
-            messages.success(request, "Registration successful! Welcome to MedTour.")
+            messages.success(request, "Registration successful! Welcome to TeavelNTreat.")
             return redirect("home")
 
         else:
@@ -827,7 +827,7 @@ def request_registration_otp(request):
                 self.email = email
                 self.username = email
         
-        send_otp_html_email(DummyUser(email), otp, "Your MedTour Registration Code")
+        send_otp_html_email(DummyUser(email), otp, "Your TeavelNTreat Registration Code")
         
         return JsonResponse({'success': True, 'message': 'Verification code sent.', 'expiry': expiry.isoformat()})
     return JsonResponse({'success': False, 'message': 'Invalid request.'})
@@ -880,7 +880,7 @@ def request_profile_otp(request):
         request.session['profile_otp_email'] = email
         request.session['profile_otp_expiry'] = expiry.isoformat()
         
-        send_otp_html_email(request.user, otp, "Your MedTour Email Update Code", recipient_email=email)
+        send_otp_html_email(request.user, otp, "Your TeavelNTreat Email Update Code", recipient_email=email)
         
         return JsonResponse({'success': True, 'message': 'Verification code sent.', 'expiry': expiry.isoformat()})
     return JsonResponse({'success': False, 'message': 'Invalid request.'})

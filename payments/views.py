@@ -44,7 +44,7 @@ def create_subscription(request):
     if not auto_renew_pref:
         from .paypal import create_paypal_order
         return_url = request.build_absolute_uri(reverse('subscription_order_return')) + f"?plan_type={plan_type}"
-        sub_res = create_paypal_order(price, description=f"MedTour {plan_type} Plan (1 Month)", return_url=return_url, cancel_url=cancel_url)
+        sub_res = create_paypal_order(price, description=f"TeavelNTreat {plan_type} Plan (1 Month)", return_url=return_url, cancel_url=cancel_url)
         if sub_res and 'id' in sub_res:
             approval_url = next((link['href'] for link in sub_res.get('links', []) if link['rel'] == 'approve'), None)
             if approval_url:
