@@ -554,6 +554,15 @@
                         </div>
 
                         <!-- Legal Agreement & Consent Checkboxes (Part 1.5 & 1.7) -->
+                        <style>
+                            .tnt-checkbox:checked {
+                                background-color: #0284c7 !important;
+                                border-color: #0284c7 !important;
+                            }
+                            .tnt-checkbox:checked ~ svg {
+                                opacity: 1 !important;
+                            }
+                        </style>
                         <div class="pt-6 border-t border-slate-100 dark:border-slate-800 space-y-4">
                             <h3 class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2">
                                 Terms &amp; Compliance Confirmations
@@ -564,7 +573,7 @@
                                 <div class="relative flex items-center justify-center mt-0.5 shrink-0" style="width: 20px; height: 20px;">
                                     <input type="checkbox" name="agree_terms" required
                                         style="width: 20px; height: 20px; min-width: 20px; min-height: 20px;"
-                                        class="peer appearance-none w-5 h-5 rounded-md border-2 border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 checked:bg-sky-600 checked:border-sky-600 focus:ring-2 focus:ring-sky-500/30 transition-all cursor-pointer shrink-0">
+                                        class="tnt-checkbox peer appearance-none w-5 h-5 rounded-md border-2 border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 checked:bg-sky-600 checked:border-sky-600 focus:ring-2 focus:ring-sky-500/30 transition-all cursor-pointer shrink-0">
                                     <svg class="w-3.5 h-3.5 absolute text-white opacity-0 peer-checked:opacity-100 transition-opacity pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path>
                                     </svg>
@@ -583,7 +592,7 @@
                                 <div class="relative flex items-center justify-center mt-0.5 shrink-0" style="width: 20px; height: 20px;">
                                     <input type="checkbox" name="agree_age" required
                                         style="width: 20px; height: 20px; min-width: 20px; min-height: 20px;"
-                                        class="peer appearance-none w-5 h-5 rounded-md border-2 border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 checked:bg-sky-600 checked:border-sky-600 focus:ring-2 focus:ring-sky-500/30 transition-all cursor-pointer shrink-0">
+                                        class="tnt-checkbox peer appearance-none w-5 h-5 rounded-md border-2 border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 checked:bg-sky-600 checked:border-sky-600 focus:ring-2 focus:ring-sky-500/30 transition-all cursor-pointer shrink-0">
                                     <svg class="w-3.5 h-3.5 absolute text-white opacity-0 peer-checked:opacity-100 transition-opacity pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path>
                                     </svg>
@@ -599,7 +608,7 @@
                                 <div class="relative flex items-center justify-center mt-0.5 shrink-0" style="width: 20px; height: 20px;">
                                     <input type="checkbox" name="agree_marketing"
                                         style="width: 20px; height: 20px; min-width: 20px; min-height: 20px;"
-                                        class="peer appearance-none w-5 h-5 rounded-md border-2 border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 checked:bg-sky-600 checked:border-sky-600 focus:ring-2 focus:ring-sky-500/30 transition-all cursor-pointer shrink-0">
+                                        class="tnt-checkbox peer appearance-none w-5 h-5 rounded-md border-2 border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 checked:bg-sky-600 checked:border-sky-600 focus:ring-2 focus:ring-sky-500/30 transition-all cursor-pointer shrink-0">
                                     <svg class="w-3.5 h-3.5 absolute text-white opacity-0 peer-checked:opacity-100 transition-opacity pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path>
                                     </svg>
