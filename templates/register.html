@@ -176,7 +176,7 @@
 
                 <div class="relative z-10 mt-10">
                     <h2 class="text-4xl lg:text-5xl font-extrabold text-white mb-6 leading-tight"
-                        style="font-family: 'Outfit', sans-serif;">Join the MedTour Ecosystem.</h2>
+                        style="font-family: 'Outfit', sans-serif;">Join the TeavelNTreat Ecosystem.</h2>
                     <p class="text-sky-200 text-lg lg:text-xl">Discover transparent healthcare pricing or showcase your
                         world-class medical facilities.</p>
                 </div>
@@ -258,10 +258,13 @@
             <div class="w-full md:w-[55%] bg-white dark:bg-slate-900 pb-8 overflow-y-auto">
                 <div class="p-8 lg:p-14">
                     <div class="mb-8">
-                        <h2 class="text-3xl font-bold text-slate-800 dark:text-slate-200 mb-2" style="font-family: 'Outfit', sans-serif;">
+                        <h2 class="text-3xl font-bold text-slate-800 dark:text-slate-200 mb-2"
+                            style="font-family: 'Outfit', sans-serif;">
                             Create an Account</h2>
-                        <p class="text-slate-500 dark:text-slate-400 dark:text-slate-400">Fill in your details below. Join our trusted network.</p>
-                        <p class="text-slate-400 dark:text-slate-400 text-sm mt-3"><span class="text-red-600 font-bold">*</span> indicates
+                        <p class="text-slate-500 dark:text-slate-400 dark:text-slate-400">Fill in your details below.
+                            Join our trusted network.</p>
+                        <p class="text-slate-400 dark:text-slate-400 text-sm mt-3"><span
+                                class="text-red-600 font-bold">*</span> indicates
                             required fields</p>
                     </div>
 
@@ -275,7 +278,10 @@
                                 <label
                                     class="block text-xs font-bold text-slate-500 dark:text-slate-400 dark:text-slate-400 uppercase tracking-wider mb-2 group-focus-within:text-sky-600">I
                                     am joining as a... <span class="text-red-600">*</span></label>
-                                {% render_field form.role class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-3 text-slate-800 dark:text-slate-200 focus:bg-white dark:bg-slate-900 focus:border-sky-500 outline-none select-custom-arrow cursor-pointer" x-model="role" %}
+                                {% render_field form.role class="w-full bg-slate-50 dark:bg-slate-950 border
+                                border-slate-200 dark:border-slate-700 rounded-xl px-4 py-3 text-slate-800
+                                dark:text-slate-200 focus:bg-white dark:bg-slate-900 focus:border-sky-500 outline-none
+                                select-custom-arrow cursor-pointer" x-model="role" %}
                             </div>
 
                             <!-- Name Fields (Patient Only) -->
@@ -286,7 +292,10 @@
                                 <label
                                     class="block text-xs font-bold text-slate-500 dark:text-slate-400 dark:text-slate-400 uppercase tracking-wider mb-2 group-focus-within:text-sky-600 transition-colors">First
                                     Name <span class="text-red-600">*</span></label>
-                                {% render_field form.first_name class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-3 text-slate-800 dark:text-slate-200 transition-all focus:bg-white dark:bg-slate-900 focus:border-sky-500 focus:ring-4 focus:ring-sky-500/10 outline-none" placeholder="e.g. John" %}
+                                {% render_field form.first_name class="w-full bg-slate-50 dark:bg-slate-950 border
+                                border-slate-200 dark:border-slate-700 rounded-xl px-4 py-3 text-slate-800
+                                dark:text-slate-200 transition-all focus:bg-white dark:bg-slate-900 focus:border-sky-500
+                                focus:ring-4 focus:ring-sky-500/10 outline-none" placeholder="e.g. John" %}
                             </div>
                             <div class="group" x-show="role === 'PATIENT'"
                                 x-transition:enter="transition ease-out duration-300"
@@ -295,13 +304,19 @@
                                 <label
                                     class="block text-xs font-bold text-slate-500 dark:text-slate-400 dark:text-slate-400 uppercase tracking-wider mb-2 group-focus-within:text-sky-600 transition-colors">Last
                                     Name <span class="text-red-600">*</span></label>
-                                {% render_field form.last_name class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-3 text-slate-800 dark:text-slate-200 transition-all focus:bg-white dark:bg-slate-900 focus:border-sky-500 focus:ring-4 focus:ring-sky-500/10 outline-none" placeholder="e.g. Smith" %}
+                                {% render_field form.last_name class="w-full bg-slate-50 dark:bg-slate-950 border
+                                border-slate-200 dark:border-slate-700 rounded-xl px-4 py-3 text-slate-800
+                                dark:text-slate-200 transition-all focus:bg-white dark:bg-slate-900 focus:border-sky-500
+                                focus:ring-4 focus:ring-sky-500/10 outline-none" placeholder="e.g. Smith" %}
                             </div>
                             <div class="group">
                                 <label
                                     class="block text-xs font-bold text-slate-500 dark:text-slate-400 dark:text-slate-400 uppercase tracking-wider mb-2 group-focus-within:text-sky-600 transition-colors">Username
                                     <span class="text-red-600">*</span></label>
-                                {% render_field form.username class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-3 text-slate-800 dark:text-slate-200 transition-all focus:bg-white dark:bg-slate-900 focus:border-sky-500 focus:ring-4 focus:ring-sky-500/10 outline-none" %}
+                                {% render_field form.username class="w-full bg-slate-50 dark:bg-slate-950 border
+                                border-slate-200 dark:border-slate-700 rounded-xl px-4 py-3 text-slate-800
+                                dark:text-slate-200 transition-all focus:bg-white dark:bg-slate-900 focus:border-sky-500
+                                focus:ring-4 focus:ring-sky-500/10 outline-none" %}
                             </div>
                             <div class="group sm:col-span-2">
                                 <label
@@ -309,7 +324,11 @@
                                     Address <span class="text-red-600">*</span></label>
                                 <div class="flex flex-col sm:flex-row gap-3">
                                     <div class="flex-1">
-                                        {% render_field form.email class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-3 text-slate-800 dark:text-slate-200 transition-all focus:bg-white dark:bg-slate-900 focus:border-sky-500 focus:ring-4 focus:ring-sky-500/10 outline-none" x-model="email" :readonly="otpSent" @input="email = $event.target.value" %}
+                                        {% render_field form.email class="w-full bg-slate-50 dark:bg-slate-950 border
+                                        border-slate-200 dark:border-slate-700 rounded-xl px-4 py-3 text-slate-800
+                                        dark:text-slate-200 transition-all focus:bg-white dark:bg-slate-900
+                                        focus:border-sky-500 focus:ring-4 focus:ring-sky-500/10 outline-none"
+                                        x-model="email" :readonly="otpSent" @input="email = $event.target.value" %}
                                     </div>
                                     <button type="button" @click="requestOtp()"
                                         class="px-6 py-3 bg-sky-600 hover:bg-sky-700 text-white font-bold rounded-xl transition-all disabled:opacity-50 flex items-center justify-center min-w-[120px]"
@@ -339,7 +358,8 @@
                                             Note: Please check your spam or junk folder if you don't receive the email.
                                         </p>
                                         <div class="flex justify-between items-center mt-2 px-1">
-                                            <p class="text-[10px] text-slate-500 dark:text-slate-400 dark:text-slate-400" x-show="otpTimer > 0">Code expires in:
+                                            <p class="text-[10px] text-slate-500 dark:text-slate-400 dark:text-slate-400"
+                                                x-show="otpTimer > 0">Code expires in:
                                                 <span class="font-bold text-sky-600"
                                                     x-text="formatTime(otpTimer)"></span>
                                             </p>
@@ -379,57 +399,82 @@
                                 <label
                                     class="block text-xs font-bold text-slate-500 dark:text-slate-400 dark:text-slate-400 uppercase tracking-wider mb-2 group-focus-within:text-sky-600 transition-colors">Phone
                                     Number <span class="text-red-600">*</span></label>
-                                {% render_field form.phone class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-3 text-slate-800 dark:text-slate-200 transition-all focus:bg-white dark:bg-slate-900 focus:border-sky-500 focus:ring-4 focus:ring-sky-500/10 outline-none" %}
+                                {% render_field form.phone class="w-full bg-slate-50 dark:bg-slate-950 border
+                                border-slate-200 dark:border-slate-700 rounded-xl px-4 py-3 text-slate-800
+                                dark:text-slate-200 transition-all focus:bg-white dark:bg-slate-900 focus:border-sky-500
+                                focus:ring-4 focus:ring-sky-500/10 outline-none" %}
                             </div>
                             <div class="group">
                                 <label
                                     class="block text-xs font-bold text-slate-500 dark:text-slate-400 dark:text-slate-400 uppercase tracking-wider mb-2 group-focus-within:text-sky-600 transition-colors">Country
                                     <span class="text-red-600">*</span></label>
-                                {% render_field form.country class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-3 text-slate-800 dark:text-slate-200 transition-all focus:bg-white dark:bg-slate-900 focus:border-sky-500 focus:ring-4 focus:ring-sky-500/10 outline-none select-custom-arrow cursor-pointer" %}
+                                {% render_field form.country class="w-full bg-slate-50 dark:bg-slate-950 border
+                                border-slate-200 dark:border-slate-700 rounded-xl px-4 py-3 text-slate-800
+                                dark:text-slate-200 transition-all focus:bg-white dark:bg-slate-900 focus:border-sky-500
+                                focus:ring-4 focus:ring-sky-500/10 outline-none select-custom-arrow cursor-pointer" %}
                             </div>
                         </div>
 
                         <!-- Hospital Specific Fields, animated conditionally -->
                         <div x-show="role === 'HOSPITAL'" x-transition.opacity style="display: none;"
                             class="bg-slate-50 dark:bg-slate-950 p-6 rounded-2xl border border-slate-200 dark:border-slate-700 space-y-5">
-                            <h3 class="font-bold text-slate-800 dark:text-slate-200 mb-4" style="font-family: 'Outfit', sans-serif;">
+                            <h3 class="font-bold text-slate-800 dark:text-slate-200 mb-4"
+                                style="font-family: 'Outfit', sans-serif;">
                                 Hospital / Clinic Details</h3>
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
                                 <div class="group sm:col-span-2">
                                     <label
                                         class="block text-xs font-bold text-slate-500 dark:text-slate-400 dark:text-slate-400 uppercase tracking-wider mb-2 group-focus-within:text-indigo-600">Hospital
                                         Name <span class="text-red-600">*</span></label>
-                                    {% render_field form.hospital_name class="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-3 text-slate-800 dark:text-slate-200 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 outline-none" %}
+                                    {% render_field form.hospital_name class="w-full bg-white dark:bg-slate-900 border
+                                    border-slate-200 dark:border-slate-700 rounded-xl px-4 py-3 text-slate-800
+                                    dark:text-slate-200 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10
+                                    outline-none" %}
                                 </div>
                                 <div class="group">
                                     <label
                                         class="block text-xs font-bold text-slate-500 dark:text-slate-400 dark:text-slate-400 uppercase tracking-wider mb-2 group-focus-within:text-indigo-600">City
                                         <span class="text-red-600">*</span></label>
-                                    {% render_field form.hospital_city class="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-3 text-slate-800 dark:text-slate-200 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 outline-none" %}
+                                    {% render_field form.hospital_city class="w-full bg-white dark:bg-slate-900 border
+                                    border-slate-200 dark:border-slate-700 rounded-xl px-4 py-3 text-slate-800
+                                    dark:text-slate-200 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10
+                                    outline-none" %}
                                 </div>
                                 <div class="group">
                                     <label
                                         class="block text-xs font-bold text-slate-500 dark:text-slate-400 dark:text-slate-400 uppercase tracking-wider mb-2 group-focus-within:text-indigo-600">Est.
                                         Year <span class="text-red-600">*</span></label>
-                                    {% render_field form.hospital_established_year class="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-3 text-slate-800 dark:text-slate-200 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 outline-none" %}
+                                    {% render_field form.hospital_established_year class="w-full bg-white
+                                    dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-3
+                                    text-slate-800 dark:text-slate-200 focus:border-indigo-500 focus:ring-4
+                                    focus:ring-indigo-500/10 outline-none" %}
                                 </div>
                                 <div class="group sm:col-span-2">
                                     <label
                                         class="block text-xs font-bold text-slate-500 dark:text-slate-400 dark:text-slate-400 uppercase tracking-wider mb-2 group-focus-within:text-indigo-600">Complete
                                         Address <span class="text-red-600">*</span></label>
-                                    {% render_field form.hospital_address rows="2" class="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-3 text-slate-800 dark:text-slate-200 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 outline-none" %}
+                                    {% render_field form.hospital_address rows="2" class="w-full bg-white
+                                    dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-3
+                                    text-slate-800 dark:text-slate-200 focus:border-indigo-500 focus:ring-4
+                                    focus:ring-indigo-500/10 outline-none" %}
                                 </div>
                                 <div class="group sm:col-span-2">
                                     <label
                                         class="block text-xs font-bold text-slate-500 dark:text-slate-400 dark:text-slate-400 uppercase tracking-wider mb-2 group-focus-within:text-indigo-600">Description
                                         / Specialities <span class="text-red-600">*</span></label>
-                                    {% render_field form.hospital_description rows="3" class="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-3 text-slate-800 dark:text-slate-200 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 outline-none" %}
+                                    {% render_field form.hospital_description rows="3" class="w-full bg-white
+                                    dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-3
+                                    text-slate-800 dark:text-slate-200 focus:border-indigo-500 focus:ring-4
+                                    focus:ring-indigo-500/10 outline-none" %}
                                 </div>
                                 <div class="group sm:col-span-2">
                                     <label
                                         class="block text-xs font-bold text-slate-500 dark:text-slate-400 dark:text-slate-400 uppercase tracking-wider mb-2 group-focus-within:text-indigo-600">Accreditation
                                         Type <span class="text-red-600">*</span></label>
-                                    {% render_field form.hospital_accreditation class="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-3 text-slate-800 dark:text-slate-200 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 outline-none select-custom-arrow cursor-pointer" %}
+                                    {% render_field form.hospital_accreditation class="w-full bg-white dark:bg-slate-900
+                                    border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-3 text-slate-800
+                                    dark:text-slate-200 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10
+                                    outline-none select-custom-arrow cursor-pointer" %}
                                 </div>
                                 <!-- Certificate Upload -->
                                 <div class="group sm:col-span-2">
@@ -437,8 +482,7 @@
                                         class="block text-xs font-bold text-red-500 uppercase tracking-wider mb-2">Accreditation
                                         Certificate (Required) *</label>
                                     <div class="relative">
-                                        <input type="file" name="hospital_certificate"
-                                            accept=".pdf,.jpg,.jpeg,.png"
+                                        <input type="file" name="hospital_certificate" accept=".pdf,.jpg,.jpeg,.png"
                                             @change="
                                                 const file = $event.target.files[0];
                                                 if (file) {
@@ -452,7 +496,8 @@
                                                 }
                                              "
                                             class="w-full bg-white dark:bg-slate-900 border-2 border-dashed border-indigo-300 rounded-xl px-4 py-6 text-slate-800 dark:text-slate-200 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 outline-none cursor-pointer file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-semibold file:bg-indigo-50 dark:bg-indigo-900/20 file:text-indigo-700 hover:file:bg-indigo-100 transition-all">
-                                        <p class="text-xs text-slate-400 dark:text-slate-400 mt-2">Upload PDF, JPG, or PNG. This is
+                                        <p class="text-xs text-slate-400 dark:text-slate-400 mt-2">Upload PDF, JPG, or
+                                            PNG. This is
                                             mandatory for hospital verification.</p>
                                         {% if form.hospital_certificate.errors %}
                                         <p class="text-xs text-red-500 mt-1 font-semibold">{{
@@ -464,7 +509,8 @@
                         </div>
 
                         <!-- Passwords -->
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 pt-4 border-t border-slate-100 dark:border-slate-800">
+                        <div
+                            class="grid grid-cols-1 sm:grid-cols-2 gap-5 pt-4 border-t border-slate-100 dark:border-slate-800">
                             <div class="group sm:col-span-2" x-data="{ show: false }">
                                 <label
                                     class="block text-xs font-bold text-slate-500 dark:text-slate-400 dark:text-slate-400 uppercase tracking-wider mb-2 group-focus-within:text-sky-600 transition-colors">Password
@@ -478,12 +524,17 @@
                                         style="position: absolute; right: 1rem; top: 50%; transform: translateY(-50%);"
                                         class="text-slate-400 dark:text-slate-500 hover:text-sky-500 dark:hover:text-sky-400 transition-colors p-1 focus:outline-none cursor-pointer flex items-center justify-center"
                                         :title="show ? 'Hide password' : 'Show password'">
-                                        <svg x-show="!show" class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                                        <svg x-show="!show" class="w-5 h-5 shrink-0" fill="none" stroke="currentColor"
+                                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                            viewBox="0 0 24 24">
                                             <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
                                             <circle cx="12" cy="12" r="3" />
                                         </svg>
-                                        <svg x-show="show" x-cloak style="display: none;" class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
-                                            <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24" />
+                                        <svg x-show="show" x-cloak style="display: none;" class="w-5 h-5 shrink-0"
+                                            fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                            stroke-linejoin="round" viewBox="0 0 24 24">
+                                            <path
+                                                d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24" />
                                             <line x1="1" y1="1" x2="23" y2="23" />
                                         </svg>
                                     </button>
@@ -540,12 +591,17 @@
                                         style="position: absolute; right: 1rem; top: 50%; transform: translateY(-50%);"
                                         class="text-slate-400 dark:text-slate-500 hover:text-sky-500 dark:hover:text-sky-400 transition-colors p-1 focus:outline-none cursor-pointer flex items-center justify-center"
                                         :title="show ? 'Hide password' : 'Show password'">
-                                        <svg x-show="!show" class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                                        <svg x-show="!show" class="w-5 h-5 shrink-0" fill="none" stroke="currentColor"
+                                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                            viewBox="0 0 24 24">
                                             <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
                                             <circle cx="12" cy="12" r="3" />
                                         </svg>
-                                        <svg x-show="show" x-cloak style="display: none;" class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
-                                            <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24" />
+                                        <svg x-show="show" x-cloak style="display: none;" class="w-5 h-5 shrink-0"
+                                            fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                            stroke-linejoin="round" viewBox="0 0 24 24">
+                                            <path
+                                                d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24" />
                                             <line x1="1" y1="1" x2="23" y2="23" />
                                         </svg>
                                     </button>
@@ -554,41 +610,72 @@
                         </div>
 
                         <!-- Legal Agreement & Consent Checkboxes (Part 1.5 & 1.7) -->
+                        <style>
+                            .tnt-checkbox:checked {
+                                background-color: #0284c7 !important;
+                                border-color: #0284c7 !important;
+                            }
+
+                            .tnt-checkbox:checked~svg {
+                                opacity: 1 !important;
+                            }
+                        </style>
                         <div class="pt-6 border-t border-slate-100 dark:border-slate-800 space-y-4">
-                            <h3 class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2">
+                            <h3
+                                class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2">
                                 Terms &amp; Compliance Confirmations
                             </h3>
 
                             <!-- Checkbox 1: Terms, Patient Agreement & Privacy Policy (Required) -->
                             <label class="flex items-start gap-3 cursor-pointer group">
-                                <div class="relative flex items-center justify-center mt-0.5 shrink-0" style="width: 20px; height: 20px;">
+                                <div class="relative flex items-center justify-center mt-0.5 shrink-0"
+                                    style="width: 20px; height: 20px;">
                                     <input type="checkbox" name="agree_terms" required
                                         style="width: 20px; height: 20px; min-width: 20px; min-height: 20px;"
-                                        class="peer appearance-none w-5 h-5 rounded-md border-2 border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 checked:bg-sky-600 checked:border-sky-600 focus:ring-2 focus:ring-sky-500/30 transition-all cursor-pointer shrink-0">
-                                    <svg class="w-3.5 h-3.5 absolute text-white opacity-0 peer-checked:opacity-100 transition-opacity pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path>
+                                    class="tnt-checkbox peer appearance-none w-5 h-5 rounded-md border-2
+                                    border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 checked:bg-sky-600
+                                    checked:border-sky-600 focus:ring-2 focus:ring-sky-500/30 transition-all
+                                    cursor-pointer shrink-0">
+                                    <svg class="w-3.5 h-3.5 absolute text-white opacity-0 peer-checked:opacity-100 transition-opacity pointer-events-none"
+                                        fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3"
+                                            d="M5 13l4 4L19 7"></path>
                                     </svg>
                                 </div>
-                                <span class="flex-1 min-w-0 text-xs md:text-sm text-slate-600 dark:text-slate-400 leading-relaxed select-none">
-                                    I have read and agree to the 
-                                    <a href="{% url 'legal:terms_of_use' %}" target="_blank" class="text-sky-600 dark:text-sky-400 font-semibold underline hover:text-sky-500">Terms of Use</a> and the 
-                                    <a href="{% url 'legal:patient_agreement' %}" target="_blank" class="text-sky-600 dark:text-sky-400 font-semibold underline hover:text-sky-500">Patient Agreement</a>, and I have read the 
-                                    <a href="{% url 'legal:privacy_policy' %}" target="_blank" class="text-sky-600 dark:text-sky-400 font-semibold underline hover:text-sky-500">Privacy Policy</a>.
+                                <span
+                                    class="flex-1 min-w-0 text-xs md:text-sm text-slate-600 dark:text-slate-400 leading-relaxed select-none">
+                                    I have read and agree to the
+                                    <a href="{% url 'legal:terms_of_use' %}" target="_blank"
+                                        class="text-sky-600 dark:text-sky-400 font-semibold underline hover:text-sky-500">Terms
+                                        of Use</a> and the
+                                    <a href="{% url 'legal:patient_agreement' %}" target="_blank"
+                                        class="text-sky-600 dark:text-sky-400 font-semibold underline hover:text-sky-500">Patient
+                                        Agreement</a>, and I have read the
+                                    <a href="{% url 'legal:privacy_policy' %}" target="_blank"
+                                        class="text-sky-600 dark:text-sky-400 font-semibold underline hover:text-sky-500">Privacy
+                                        Policy</a>.
                                     <span class="text-red-600 font-bold">*</span>
                                 </span>
                             </label>
 
                             <!-- Checkbox 2: Age Confirmation (Required) -->
                             <label class="flex items-start gap-3 cursor-pointer group">
-                                <div class="relative flex items-center justify-center mt-0.5 shrink-0" style="width: 20px; height: 20px;">
+                                <div class="relative flex items-center justify-center mt-0.5 shrink-0"
+                                    style="width: 20px; height: 20px;">
                                     <input type="checkbox" name="agree_age" required
                                         style="width: 20px; height: 20px; min-width: 20px; min-height: 20px;"
-                                        class="peer appearance-none w-5 h-5 rounded-md border-2 border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 checked:bg-sky-600 checked:border-sky-600 focus:ring-2 focus:ring-sky-500/30 transition-all cursor-pointer shrink-0">
-                                    <svg class="w-3.5 h-3.5 absolute text-white opacity-0 peer-checked:opacity-100 transition-opacity pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path>
+                                    class="tnt-checkbox peer appearance-none w-5 h-5 rounded-md border-2
+                                    border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 checked:bg-sky-600
+                                    checked:border-sky-600 focus:ring-2 focus:ring-sky-500/30 transition-all
+                                    cursor-pointer shrink-0">
+                                    <svg class="w-3.5 h-3.5 absolute text-white opacity-0 peer-checked:opacity-100 transition-opacity pointer-events-none"
+                                        fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3"
+                                            d="M5 13l4 4L19 7"></path>
                                     </svg>
                                 </div>
-                                <span class="flex-1 min-w-0 text-xs md:text-sm text-slate-600 dark:text-slate-400 leading-relaxed select-none">
+                                <span
+                                    class="flex-1 min-w-0 text-xs md:text-sm text-slate-600 dark:text-slate-400 leading-relaxed select-none">
                                     I confirm I am at least 18 years old and legally able to enter this agreement.
                                     <span class="text-red-600 font-bold">*</span>
                                 </span>
@@ -596,16 +683,25 @@
 
                             <!-- Checkbox 3: Marketing Opt-in (Optional, Never Required) -->
                             <label class="flex items-start gap-3 cursor-pointer group">
-                                <div class="relative flex items-center justify-center mt-0.5 shrink-0" style="width: 20px; height: 20px;">
+                                <div class="relative flex items-center justify-center mt-0.5 shrink-0"
+                                    style="width: 20px; height: 20px;">
                                     <input type="checkbox" name="agree_marketing"
                                         style="width: 20px; height: 20px; min-width: 20px; min-height: 20px;"
-                                        class="peer appearance-none w-5 h-5 rounded-md border-2 border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 checked:bg-sky-600 checked:border-sky-600 focus:ring-2 focus:ring-sky-500/30 transition-all cursor-pointer shrink-0">
-                                    <svg class="w-3.5 h-3.5 absolute text-white opacity-0 peer-checked:opacity-100 transition-opacity pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path>
+                                    class="tnt-checkbox peer appearance-none w-5 h-5 rounded-md border-2
+                                    border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 checked:bg-sky-600
+                                    checked:border-sky-600 focus:ring-2 focus:ring-sky-500/30 transition-all
+                                    cursor-pointer shrink-0">
+                                    <svg class="w-3.5 h-3.5 absolute text-white opacity-0 peer-checked:opacity-100 transition-opacity pointer-events-none"
+                                        fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3"
+                                            d="M5 13l4 4L19 7"></path>
                                     </svg>
                                 </div>
-                                <span class="flex-1 min-w-0 text-xs md:text-sm text-slate-600 dark:text-slate-400 leading-relaxed select-none">
-                                    I agree to receive marketing messages and updates from TravelNTreat.com at the email address and phone number I provided. Message and data rates may apply. I can unsubscribe at any time using the link in any message or by replying STOP.
+                                <span
+                                    class="flex-1 min-w-0 text-xs md:text-sm text-slate-600 dark:text-slate-400 leading-relaxed select-none">
+                                    I agree to receive marketing messages and updates from TravelNTreat.com at the email
+                                    address and phone number I provided. Message and data rates may apply. I can
+                                    unsubscribe at any time using the link in any message or by replying STOP.
                                     <span class="text-slate-400 text-xs italic">(optional)</span>
                                 </span>
                             </label>
@@ -625,9 +721,9 @@
                     <template x-teleport="body">
                         <div x-show="showErrorModal"
                             class="fixed inset-0 z-[99999] flex items-center justify-center bg-black/40 p-4"
-                            @click.self="showErrorModal = false"
-                            style="display: none;">
-                            <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-2xl w-full max-w-lg p-8 animate-fade-up">
+                            @click.self="showErrorModal = false" style="display: none;">
+                            <div
+                                class="bg-white dark:bg-slate-900 rounded-2xl shadow-2xl w-full max-w-lg p-8 animate-fade-up">
                                 <!-- Header with Icon and Close Button -->
                                 <div class="flex items-center justify-between mb-6">
                                     <div class="flex items-center gap-4">
@@ -637,7 +733,8 @@
                                                 <path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"></path>
                                             </svg>
                                         </div>
-                                        <h2 class="text-2xl font-bold text-slate-900 dark:text-slate-100">Registration Error</h2>
+                                        <h2 class="text-2xl font-bold text-slate-900 dark:text-slate-100">Registration
+                                            Error</h2>
                                     </div>
                                     <button @click="showErrorModal = false"
                                         class="text-slate-400 dark:text-slate-400 hover:text-slate-600 dark:text-slate-400 dark:text-slate-400 transition-colors flex-shrink-0 p-1">
@@ -659,9 +756,11 @@
                                                         <div
                                                             class="border-l-4 border-red-500 bg-red-50 p-4 rounded-lg mb-3">
                                                             <p x-show="label !== '__all__'"
-                                                                class="font-bold text-slate-900 dark:text-slate-100 text-sm" x-text="label">
+                                                                class="font-bold text-slate-900 dark:text-slate-100 text-sm"
+                                                                x-text="label">
                                                             </p>
-                                                            <p class="text-slate-700 dark:text-slate-300 text-sm mt-1" x-text="error"></p>
+                                                            <p class="text-slate-700 dark:text-slate-300 text-sm mt-1"
+                                                                x-text="error"></p>
                                                         </div>
                                                     </template>
                                                 </div>
@@ -682,8 +781,10 @@
                                             {% for field in form %}
                                             {% for error in field.errors %}
                                             <div class="border-l-4 border-red-500 bg-red-50 p-4 rounded-lg mb-3">
-                                                <p class="font-semibold text-slate-900 dark:text-slate-100 text-sm">{{ field.label }}</p>
-                                                <p class="text-slate-700 dark:text-slate-300 text-sm mt-1">{{ error }}</p>
+                                                <p class="font-semibold text-slate-900 dark:text-slate-100 text-sm">{{
+                                                    field.label }}</p>
+                                                <p class="text-slate-700 dark:text-slate-300 text-sm mt-1">{{ error }}
+                                                </p>
                                             </div>
                                             {% endfor %}
                                             {% endfor %}

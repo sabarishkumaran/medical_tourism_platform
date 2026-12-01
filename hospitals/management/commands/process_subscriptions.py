@@ -32,7 +32,7 @@ class Command(BaseCommand):
             self.send_subscription_email(hospital, success=False, reason="Subscription period ended and was not renewed", old_plan=old_plan)
 
     def send_subscription_email(self, hospital, success, **kwargs):
-        subject = "MedTour Subscription Update"
+        subject = "TeavelNTreat Subscription Update"
         if success:
             subject = f"Your {kwargs.get('plan_name')} Subscription Renewed!"
             template = 'subscription_renewal_email_html.html'
@@ -45,7 +45,7 @@ class Command(BaseCommand):
                 'login_link': f"{settings.ALLOWED_HOSTS[0] if settings.ALLOWED_HOSTS else 'localhost'}"
             }
         else:
-            subject = "MedTour Subscription Downgraded"
+            subject = "TeavelNTreat Subscription Downgraded"
             template = 'subscription_renewal_email_html.html'
             context = {
                 'hospital': hospital,

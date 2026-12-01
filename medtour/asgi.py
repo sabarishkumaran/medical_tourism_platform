@@ -1,5 +1,5 @@
 """
-ASGI config for medtour project.
+ASGI config for TeavelNTreat project.
 
 It exposes the ASGI callable as a module-level variable named ``application``.
 

@@ -17,14 +17,14 @@ def _send_welcome_email(request, email):
         'unsubscribe_url': unsubscribe_url,
     })
     plain_message = (
-        "Welcome to the MedTour Newsletter!\n\n"
+        "Welcome to the TeavelNTreat Newsletter!\n\n"
         "Thank you for subscribing. You'll receive updates about top hospitals, "
         "treatment guides, and freshly published articles.\n\n"
         f"Unsubscribe: {unsubscribe_url}"
     )
 
     msg = EmailMultiAlternatives(
-        subject='Welcome to the MedTour Newsletter! 🎉',
+        subject='Welcome to the TeavelNTreat Newsletter! 🎉',
         body=plain_message,
         from_email=settings.EMAIL_HOST_USER,
         to=[email],
@@ -55,7 +55,7 @@ def send_new_article_notification(request, post):
             'unsubscribe_url': unsubscribe_url,
         })
         plain_message = (
-            f"New article published on MedTour: {post.title}\n\n"
+            f"New article published on TeavelNTreat: {post.title}\n\n"
             f"{post.excerpt or ''}\n\n"
             f"Read it here: {article_url}\n\n"
             f"Unsubscribe: {unsubscribe_url}"

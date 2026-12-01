@@ -92,7 +92,7 @@
       color-scheme: dark !important;
     }
 
-    .dark input:focus,
+    .dark input:not([type="checkbox"]):not([type="radio"]):focus,
     .dark textarea:focus,
     .dark select:focus {
       background-color: #0f172a !important;
@@ -117,11 +117,13 @@
       transition: background-color 5000s ease-in-out 0s;
       caret-color: #f8fafc !important;
     }
+
     /* Hide browser default password reveal icons so custom eye doesn't duplicate */
     input::-ms-reveal,
     input::-ms-clear {
       display: none !important;
     }
+
     input::-webkit-credentials-auto-fill-button,
     input::-webkit-contacts-auto-fill-button {
       visibility: hidden !important;
@@ -139,10 +141,12 @@
       background-color: #0c1a30 !important;
       border-color: #1e3a5f !important;
     }
+
     .dark .bg-sky-50,
     .dark .bg-sky-50 * {
       color: #bae6fd !important;
     }
+
     .dark .bg-sky-50 svg {
       color: #38bdf8 !important;
     }
@@ -151,10 +155,12 @@
       background-color: #261906 !important;
       border-color: #5c3f10 !important;
     }
+
     .dark .bg-amber-50,
     .dark .bg-amber-50 * {
       color: #fde68a !important;
     }
+
     .dark .bg-amber-50 svg {
       color: #fbbf24 !important;
     }
@@ -342,7 +348,8 @@
           title="Toggle Dark Mode">
 
           <!-- Sun Icon (for switching to Light mode) -->
-          <svg x-show="theme === 'dark'" style="display: none;" class="w-4 h-4 text-amber-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+          <svg x-show="theme === 'dark'" style="display: none;" class="w-4 h-4 text-amber-400 shrink-0" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
             <circle cx="12" cy="12" r="5"></circle>
             <line x1="12" y1="1" x2="12" y2="3"></line>
             <line x1="12" y1="21" x2="12" y2="23"></line>
@@ -355,7 +362,8 @@
           </svg>
 
           <!-- Moon Icon (for switching to Dark mode) -->
-          <svg x-show="theme === 'light'" class="w-4 h-4 text-slate-600 dark:text-slate-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+          <svg x-show="theme === 'light'" class="w-4 h-4 text-slate-600 dark:text-slate-300 shrink-0" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
           </svg>
 

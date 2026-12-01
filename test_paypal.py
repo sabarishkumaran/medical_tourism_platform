@@ -29,7 +29,7 @@ else:
     sys.exit(1)
 
 print("\n--- Step 2: Create Test Order ($10.00) ---")
-order = create_paypal_order(amount=10.00, description="Test Order from MedTour")
+order = create_paypal_order(amount=10.00, description="Test Order from TeavelNTreat")
 if order:
     print(f"[OK] SUCCESS: Created order ID: {order.get('id')}")
     print(f"  Status: {order.get('status')}")

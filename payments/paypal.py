@@ -110,12 +110,12 @@ def get_product_id():
     resp = requests.get(product_url, headers=headers)
     if resp.status_code == 200 and resp.json().get('products'):
         for prod in resp.json()['products']:
-            if prod['name'] == 'MedTour Hospital Subscription':
+            if prod['name'] == 'TeavelNTreat Hospital Subscription':
                 return prod['id']
                 
     # Create new product
     payload = {
-        "name": "MedTour Hospital Subscription",
+        "name": "TeavelNTreat Hospital Subscription",
         "description": "Monthly subscription for hospital visibility and leads",
         "type": "SERVICE",
         "category": "MEDICAL_CARE"
@@ -146,13 +146,13 @@ def get_or_create_plan_id(plan_type, price):
     resp = requests.get(plan_url, headers=headers)
     if resp.status_code == 200 and resp.json().get('plans'):
         for plan in resp.json()['plans']:
-            if plan['name'] == f"MedTour {plan_type} Plan" and plan['status'] == 'ACTIVE':
+            if plan['name'] == f"TeavelNTreat {plan_type} Plan" and plan['status'] == 'ACTIVE':
                 return plan['id']
                 
     # Create new plan
     payload = {
         "product_id": product_id,
-        "name": f"MedTour {plan_type} Plan",
+        "name": f"TeavelNTreat {plan_type} Plan",
         "description": f"Monthly {plan_type} subscription plan",
         "status": "ACTIVE",
         "billing_cycles": [

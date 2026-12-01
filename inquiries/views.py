@@ -322,8 +322,8 @@ def contact_messages_hub(request):
                 })
                 
                 send_mail(
-                    subject=f"Response to Your Inquiry - MedTour",
-                    message=f"Dear {msg.first_name},\n\nThank you for reaching out to us.\n\nYour message:\n\"{msg.message}\"\n\nOur Response:\n{reply_text}\n\nBest regards,\nThe MedTour Team",
+                    subject=f"Response to Your Inquiry - TeavelNTreat",
+                    message=f"Dear {msg.first_name},\n\nThank you for reaching out to us.\n\nYour message:\n\"{msg.message}\"\n\nOur Response:\n{reply_text}\n\nBest regards,\nThe TeavelNTreat Team",
                     from_email=getattr(settings, 'DEFAULT_FROM_EMAIL', 'noreply@example.com'),
                     recipient_list=[msg.email],
                     fail_silently=True,
@@ -608,7 +608,7 @@ def create_payment_order(request, inquiry_id):
     from payments.paypal import create_paypal_order
     order_res = create_paypal_order(
         amount=details['amount_to_pay'], 
-        description=f"MedTour Payment - {inquiry.treatment.name}",
+        description=f"TeavelNTreat Payment - {inquiry.treatment.name}",
         return_url=return_url,
         cancel_url=cancel_url
     )
@@ -841,7 +841,7 @@ def mark_treatment_completed(request, inquiry_id):
     })
     send_mail(
         subject="Please rate your experience with " + inquiry.hospital.name,
-        message=f"Dear {inquiry.patient.get_full_name() or inquiry.patient.username},\n\nWe hope your treatment was successful. Please click the link below to submit a review of the hospital:\n\n{patient_review_url}\n\nBest regards,\nThe MedTour Team",
+        message=f"Dear {inquiry.patient.get_full_name() or inquiry.patient.username},\n\nWe hope your treatment was successful. Please click the link below to submit a review of the hospital:\n\n{patient_review_url}\n\nBest regards,\nThe TeavelNTreat Team",
         from_email=getattr(settings, 'DEFAULT_FROM_EMAIL', 'noreply@example.com'),
         recipient_list=[inquiry.patient.email],
         fail_silently=True,
@@ -858,7 +858,7 @@ def mark_treatment_completed(request, inquiry_id):
     })
     send_mail(
         subject="Please rate your patient " + (inquiry.patient.get_full_name() or inquiry.patient.username),
-        message=f"Dear Partner,\n\nPlease rate and review your experience with the patient {inquiry.patient.get_full_name() or inquiry.patient.username} using this link:\n\n{hospital_review_url}\n\nBest regards,\nThe MedTour Team",
+        message=f"Dear Partner,\n\nPlease rate and review your experience with the patient {inquiry.patient.get_full_name() or inquiry.patient.username} using this link:\n\n{hospital_review_url}\n\nBest regards,\nThe TeavelNTreat Team",
         from_email=getattr(settings, 'DEFAULT_FROM_EMAIL', 'noreply@example.com'),
         recipient_list=[inquiry.hospital.user.email],
         fail_silently=True,
@@ -992,7 +992,7 @@ def send_commission_link(request, inquiry_id):
         })
         send_mail(
             subject=f"Commission Payment Request for Case #{inquiry.id}",
-            message=f"Dear Partner,\n\nTreatment is completed for patient {inquiry.patient.get_full_name() or inquiry.patient.username}. Please pay the platform commission of ${inquiry.commission_amount:.2f} using the link below:\n\n{pay_commission_url}\n\nBest regards,\nThe MedTour Team",
+            message=f"Dear Partner,\n\nTreatment is completed for patient {inquiry.patient.get_full_name() or inquiry.patient.username}. Please pay the platform commission of ${inquiry.commission_amount:.2f} using the link below:\n\n{pay_commission_url}\n\nBest regards,\nThe TeavelNTreat Team",
             from_email=getattr(settings, 'DEFAULT_FROM_EMAIL', 'noreply@example.com'),
             recipient_list=[inquiry.hospital.user.email],
             fail_silently=True,
@@ -1398,7 +1398,7 @@ def send_cumulative_commission_link(request, hospital_id):
     })
     send_mail(
         subject="Action Required: Outstanding Platform Commissions",
-        message=f"Dear Partner,\n\nYou have outstanding platform commissions totaling ${total_amount:.2f}. Please pay this using the link below:\n\n{pay_link}\n\nBest regards,\nThe MedTour Team",
+        message=f"Dear Partner,\n\nYou have outstanding platform commissions totaling ${total_amount:.2f}. Please pay this using the link below:\n\n{pay_link}\n\nBest regards,\nThe TeavelNTreat Team",
         from_email=getattr(settings, 'DEFAULT_FROM_EMAIL', 'noreply@example.com'),
         recipient_list=[hospital.user.email],
         fail_silently=True,
