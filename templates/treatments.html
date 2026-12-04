@@ -5,7 +5,9 @@
 <div class="relative bg-slate-900 rounded-3xl overflow-hidden mb-12 shadow-2xl animate-fade-up">
     <!-- Background Image -->
     <div class="absolute inset-0 z-0">
-        <img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?q=80&w=2000&auto=format&fit=crop" class="w-full h-full object-cover opacity-50 mix-blend-overlay" alt="Modern Hospital">
+        {% if cms.treatments_hero_image %}
+        <img src="{{ cms.treatments_hero_image }}" class="w-full h-full object-cover opacity-50 mix-blend-overlay" alt="Modern Hospital">
+        {% endif %}
     </div>
     
     <!-- Deep Gradient Overlay for Maximum Text Visibility -->
@@ -15,18 +17,18 @@
         <!-- Badge -->
         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 dark:bg-slate-900/10 border border-white/20 backdrop-blur-md mb-8">
             <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-            <span class="text-xs font-bold tracking-widest text-white uppercase">200+ Accredited Hospitals</span>
+            <span class="text-xs font-bold tracking-widest text-white uppercase">{{ cms.treatments_hero_badge|default:"200+ Accredited Hospitals" }}</span>
         </div>
         
         <!-- Headline -->
         <h1 class="text-4xl md:text-6xl lg:text-7xl font-extrabold text-white mb-6 tracking-tight leading-tight" style="font-family: 'Outfit', sans-serif;">
-            Empowering Your <br class="hidden md:block"/>
-            <span class="text-sky-400">Health Journey</span>
+            {{ cms.treatments_hero_title_prefix|default:"Empowering Your" }} <br class="hidden md:block"/>
+            <span class="text-sky-400">{{ cms.treatments_hero_title_highlight|default:"Health Journey" }}</span>
         </h1>
         
         <!-- Subheadline -->
         <p class="text-white text-lg md:text-2xl max-w-3xl mx-auto mb-12 font-semibold leading-relaxed drop-shadow-md">
-            Discover world-class treatments across top global destinations. Estimate costs instantly and transparently.
+            {{ cms.treatments_hero_subtitle|default:"Discover world-class treatments across top global destinations. Estimate costs instantly and transparently." }}
         </p>
         
         <!-- Search Bar Container -->

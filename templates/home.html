@@ -9,8 +9,10 @@
     <div class="absolute w-full h-[125%] -top-[20%] left-0 z-0 bg-slate-900 parallax-bg"
         style="transform-origin: center;">
         <!-- Placeholder for a beautiful international hospital image -->
-        <img src="https://images.unsplash.com/photo-1581982231900-6a1a46b744c9?w=600&auto=format&fit=crop"
+        {% if cms.home_hero_image %}
+        <img src="{{ cms.home_hero_image }}"
             alt="International Hospital" class="w-full h-full object-cover opacity-60">
+        {% endif %}
     </div>
 
     <!-- Gradient Overlay -->
@@ -19,23 +21,22 @@
     <!-- Hero Content -->
     <div class="relative z-20 text-center px-4 max-w-4xl mx-auto animate-fade-up pb-16 md:pb-24">
         <span
-            class="inline-block py-1 px-4 mb-6 rounded-full bg-sky-500/20 text-sky-300 font-semibold tracking-widest text-sm backdrop-blur-md border border-sky-400/30 uppercase animate__animated animate__fadeInDown animate__delay-1s">Premium
-            Healthcare, Worldwide</span>
+            class="inline-block py-1 px-4 mb-6 rounded-full bg-sky-500/20 text-sky-300 font-semibold tracking-widest text-sm backdrop-blur-md border border-sky-400/30 uppercase animate__animated animate__fadeInDown animate__delay-1s">{{ cms.home_hero_badge|default:"Premium Healthcare, Worldwide" }}</span>
         <h1 class="text-5xl md:text-7xl font-extrabold text-white mb-6 leading-tight font-serif"
             style="font-family: 'Outfit', sans-serif;">
-            Find the Best Hospitals Abroad for Your Treatment
+            {{ cms.home_hero_title|default:"Find the Best Hospitals Abroad for Your Treatment" }}
         </h1>
         <p class="text-lg md:text-2xl text-slate-200 mb-10 font-light hidden md:block">
-            Safe, Affordable, and Personalized Medical Tourism.
+            {{ cms.home_hero_subtitle|default:"Safe, Affordable, and Personalized Medical Tourism." }}
         </p>
         <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
             <a href="{% url 'treatments' %}"
                 class="bg-gradient-to-r from-sky-500 to-indigo-600 hover:from-sky-400 hover:to-indigo-500 text-white font-bold py-4 px-8 rounded-full shadow-[0_0_20px_rgba(14,165,233,0.4)] hover:shadow-[0_0_30px_rgba(14,165,233,0.6)] transition-all duration-300 w-full sm:w-auto transform hover:-translate-y-1">
-                Get a Free Quote
+                {{ cms.home_hero_cta_primary|default:"Get a Free Quote" }}
             </a>
             <a href="#hospitals"
                 class="bg-white/10 dark:bg-slate-900/10 hover:bg-white/20 dark:bg-slate-900/20 border border-white/30 text-white font-bold py-4 px-8 rounded-full backdrop-blur-md transition-all duration-300 w-full sm:w-auto transform hover:-translate-y-1">
-                Explore Hospitals
+                {{ cms.home_hero_cta_secondary|default:"Explore Hospitals" }}
             </a>
         </div>
     </div>
@@ -151,10 +152,8 @@
 <!-- How It Works Section -->
 <section class="mb-32">
     <div class="text-center mb-16 animate-fade-up">
-        <h2 class="text-3xl md:text-5xl font-bold text-slate-900 dark:text-slate-100 mb-4" style="font-family: 'Outfit', sans-serif;">How It
-            Works</h2>
-        <p class="text-slate-500 dark:text-slate-400 dark:text-slate-400 max-w-2xl mx-auto text-lg">Your journey to world-class healthcare is simple,
-            transparent, and fully supported.</p>
+        <h2 class="text-3xl md:text-5xl font-bold text-slate-900 dark:text-slate-100 mb-4" style="font-family: 'Outfit', sans-serif;">{{ cms.home_hiw_title|default:"How It Works" }}</h2>
+        <p class="text-slate-500 dark:text-slate-400 dark:text-slate-400 max-w-2xl mx-auto text-lg">{{ cms.home_hiw_subtitle|default:"Your journey to world-class healthcare is simple, transparent, and fully supported." }}</p>
     </div>
 
     <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto px-4 stagger-grid">
@@ -169,8 +168,8 @@
                     </path>
                 </svg>
             </div>
-            <h3 class="text-xl font-bold text-slate-900 dark:text-slate-100 mb-3">1. Submit Inquiry</h3>
-            <p class="text-slate-500 dark:text-slate-400 dark:text-slate-400">Submit your medical needs securely, and our system will instantly connect you with qualified professionals.</p>
+            <h3 class="text-xl font-bold text-slate-900 dark:text-slate-100 mb-3">{{ cms.home_hiw_step1_title|default:"1. Submit Inquiry" }}</h3>
+            <p class="text-slate-500 dark:text-slate-400 dark:text-slate-400">{{ cms.home_hiw_step1_desc|default:"Submit your medical needs securely, and our system will instantly connect you with qualified professionals." }}</p>
         </div>
         <!-- Step 2 -->
         <div
@@ -183,8 +182,8 @@
                     </path>
                 </svg>
             </div>
-            <h3 class="text-xl font-bold text-slate-900 dark:text-slate-100 mb-3">2. Receive Quotes</h3>
-            <p class="text-slate-500 dark:text-slate-400 dark:text-slate-400">Compare customized treatment plans, transparent pricing, and doctor profiles.</p>
+            <h3 class="text-xl font-bold text-slate-900 dark:text-slate-100 mb-3">{{ cms.home_hiw_step2_title|default:"2. Receive Quotes" }}</h3>
+            <p class="text-slate-500 dark:text-slate-400 dark:text-slate-400">{{ cms.home_hiw_step2_desc|default:"Compare customized treatment plans, transparent pricing, and doctor profiles." }}</p>
         </div>
         <!-- Step 3 -->
         <div
@@ -195,8 +194,8 @@
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
                 </svg>
             </div>
-            <h3 class="text-xl font-bold text-slate-900 dark:text-slate-100 mb-3">3. Confirm & Travel</h3>
-            <p class="text-slate-500 dark:text-slate-400 dark:text-slate-400">Book your package, and we will take care of the logistics, concierge support, and aftercare tracking.</p>
+            <h3 class="text-xl font-bold text-slate-900 dark:text-slate-100 mb-3">{{ cms.home_hiw_step3_title|default:"3. Confirm & Travel" }}</h3>
+            <p class="text-slate-500 dark:text-slate-400 dark:text-slate-400">{{ cms.home_hiw_step3_desc|default:"Book your package, and we will take care of the logistics, concierge support, and aftercare tracking." }}</p>
         </div>
     </div>
 </section>
@@ -211,10 +210,9 @@
         <div class="relative z-10 grid md:grid-cols-2 gap-16 items-center">
             <div>
                 <h2 class="text-3xl md:text-5xl font-bold text-white mb-6" style="font-family: 'Outfit', sans-serif;">
-                    Why Choose Us?</h2>
+                    {{ cms.home_diff_title|default:"Why Choose Us?" }}</h2>
                 <p class="text-indigo-200 text-lg mb-8 leading-relaxed">
-                    We bridge the gap between patients and top-tier global healthcare. Experience seamless medical
-                    travel with our cutting edge platform.
+                    {{ cms.home_diff_subtitle|default:"We bridge the gap between patients and top-tier global healthcare. Experience seamless medical travel with our cutting edge platform." }}
                 </p>
                 <div class="space-y-6">
                     <!-- 1. AI -->
@@ -308,7 +306,7 @@
         <div class="mb-6 md:mb-0">
             <h2 class="text-3xl md:text-5xl font-bold text-slate-900 dark:text-slate-100 mb-4"
                 style="font-family: 'Outfit', sans-serif;">
-                Top Accredited Hospitals
+                {{ cms.home_hospitals_title|default:"Top Accredited Hospitals" }}
             </h2>
             <p class="text-slate-500 dark:text-slate-400 dark:text-slate-400 text-lg">
                 Partnering with {{ hospitals|length|default:"50+" }} accredited facilities.
@@ -506,8 +504,8 @@
 <section class="mb-32 animate-fade-up">
     <div class="max-w-7xl mx-auto px-4 text-center mb-16">
         <h2 class="text-3xl md:text-5xl font-bold text-slate-900 dark:text-slate-100 mb-4" style="font-family: 'Outfit', sans-serif;">
-            Patient Stories</h2>
-        <p class="text-slate-500 dark:text-slate-400 dark:text-slate-400 max-w-2xl mx-auto text-lg">Real experiences from our global community.</p>
+            {{ cms.home_stories_title|default:"Patient Stories" }}</h2>
+        <p class="text-slate-500 dark:text-slate-400 dark:text-slate-400 max-w-2xl mx-auto text-lg">{{ cms.home_stories_subtitle|default:"Real experiences from our global community." }}</p>
     </div>
 
     <div x-data="{ 

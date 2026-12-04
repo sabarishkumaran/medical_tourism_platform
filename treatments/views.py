@@ -174,9 +174,6 @@ def treatment_list(request):
         
     return render(request, "treatments.html", context)
 
-def concierge(request):
-    return render(request, "concierge.html")
-
 def blog(request):
     return render(request, "blog.html")
 
