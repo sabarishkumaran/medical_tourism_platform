@@ -4,17 +4,19 @@
 <!-- Contact Hero Section -->
 <section class="relative h-[50vh] flex items-center justify-center overflow-hidden mb-24 bg-slate-900 border-radius-0" style="margin-top: -5rem; margin-left: calc(50% - 50vw); width: 100vw; padding-top: 5rem;">
     <div class="absolute inset-0 z-0 bg-slate-900 parallax-bg" style="transform-origin: center;">
-        <img src="https://images.unsplash.com/photo-1534536281715-e28d76689b4d?q=80&w=2070&auto=format&fit=crop"
+        {% if cms.contact_hero_image %}
+        <img src="{{ cms.contact_hero_image }}"
             alt="Customer Support" class="w-full h-full object-cover opacity-40">
+        {% endif %}
     </div>
     <div class="absolute inset-0 z-10 bg-gradient-to-t from-slate-900 via-slate-900/60 to-transparent"></div>
 
     <div class="relative z-20 text-center px-4 max-w-4xl mx-auto animate-fade-up">
         <h1 class="text-5xl md:text-7xl font-extrabold text-white mb-6 leading-tight" style="font-family: 'Outfit', sans-serif;">
-            We're Here for You
+            {{ cms.contact_hero_title|default:"We're Here for You" }}
         </h1>
         <p class="text-xl md:text-2xl text-slate-300 font-light mb-10 max-w-2xl mx-auto">
-            Get in touch with our 24/7 global medical concierge team.
+            {{ cms.contact_hero_subtitle|default:"Get in touch with our 24/7 global medical concierge team." }}
         </p>
     </div>
 </section>
@@ -25,7 +27,7 @@
         
         <!-- Form Side -->
         <div class="p-8 md:p-12 lg:w-2/3" id="contact-form-container">
-            <h2 class="text-3xl font-bold text-slate-900 dark:text-slate-100 mb-8" style="font-family: 'Outfit', sans-serif;">Send us a message</h2>
+            <h2 class="text-3xl font-bold text-slate-900 dark:text-slate-100 mb-8" style="font-family: 'Outfit', sans-serif;">{{ cms.contact_form_title|default:"Send us a message" }}</h2>
             <form hx-post="{% url 'contact' %}" hx-target="#contact-form-container" hx-swap="innerHTML" class="space-y-6">
                 {% csrf_token %}
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -77,7 +79,7 @@
                         </div>
                         <div>
                             <p class="text-sm text-slate-400 dark:text-slate-400 font-semibold uppercase tracking-wider mb-1">24/7 Hotline</p>
-                            <p class="text-lg font-bold">+1 (800) 123-4567</p>
+                            <p class="text-lg font-bold">{{ cms.contact_hotline|default:"+1 (800) 123-4567" }}</p>
                         </div>
                     </li>
                     <li class="flex items-start gap-4">
@@ -86,7 +88,7 @@
                         </div>
                         <div>
                             <p class="text-sm text-slate-400 dark:text-slate-400 font-semibold uppercase tracking-wider mb-1">Email Support</p>
-                            <p class="text-lg font-bold">info@thipaksllc.com</p>
+                            <p class="text-lg font-bold">{{ cms.contact_email|default:"info@thipaksllc.com" }}</p>
                         </div>
                     </li>
                     <li class="flex items-start gap-4">
@@ -95,7 +97,7 @@
                         </div>
                         <div>
                             <p class="text-sm text-slate-400 dark:text-slate-400 font-semibold uppercase tracking-wider mb-1">Global HQ</p>
-                            <p class="text-lg font-bold">Level 14, 100 Health Ave<br>New York, NY 10001, USA</p>
+                            <p class="text-lg font-bold">{{ cms.contact_hq_line1|default:"Level 14, 100 Health Ave" }}<br>{{ cms.contact_hq_line2|default:"New York, NY 10001, USA" }}</p>
                         </div>
                     </li>
                 </ul>

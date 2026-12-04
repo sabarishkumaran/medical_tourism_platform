@@ -10,6 +10,10 @@
                 <h1 class="text-4xl font-extrabold text-slate-900 dark:text-slate-100 tracking-tight" style="font-family: 'Outfit', sans-serif;">Platform Insights</h1>
                 <p class="text-slate-600 dark:text-slate-400 dark:text-slate-400 mt-2 text-xl font-medium">Welcome back, {{ user.first_name|default:user.username }}. Here's what's happening today.</p>
             </div>
+            <a href="{% url 'cms_page_editor' %}" class="inline-flex items-center gap-2 px-5 py-3 bg-gradient-to-r from-sky-500 to-indigo-600 hover:from-sky-400 hover:to-indigo-500 text-white rounded-2xl text-sm font-bold shadow-lg transition-all transform hover:-translate-y-0.5">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>
+                Edit Page Content & Images
+            </a>
         </div>
 
         <!-- KPI Grid -->

@@ -1,0 +1,287 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mx-auto px-4 md:px-8 py-10">
+    <div class="max-w-7xl mx-auto space-y-8 animate-fade-up">
+
+        <!-- Top Header Card -->
+        <div class="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 rounded-[2.5rem] p-8 md:p-12 text-white shadow-2xl relative overflow-hidden border border-slate-800">
+            <div class="absolute -right-10 -top-10 w-64 h-64 bg-indigo-500/20 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute -left-10 -bottom-10 w-64 h-64 bg-sky-500/20 rounded-full blur-3xl pointer-events-none"></div>
+
+            <div class="relative z-10 flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+                <div>
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md text-sky-300 text-xs font-bold uppercase tracking-widest mb-4 border border-white/10">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
+                        </svg>
+                        Template Content & Media Manager
+                    </div>
+                    <h1 class="text-3xl md:text-4xl font-black text-white tracking-tight mb-2" style="font-family: 'Outfit', sans-serif;">
+                        Page Content Editor
+                    </h1>
+                    <p class="text-indigo-200/80 text-sm max-w-2xl font-medium">
+                        Update headlines, copy, contact details, and hero/feature images across your public pages without touching code.
+                    </p>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-3">
+                    <a href="{{ preview_url }}" target="_blank" rel="noopener" class="px-5 py-3 bg-sky-500 hover:bg-sky-400 text-white font-bold text-sm rounded-2xl shadow-lg transition-all flex items-center gap-2">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+                        </svg>
+                        Preview {{ active_page_label }}
+                    </a>
+                    <a href="{% url 'admin_dashboard' %}" class="px-5 py-3 bg-white/10 hover:bg-white/20 text-white font-bold text-sm rounded-2xl backdrop-blur-md border border-white/20 transition-all flex items-center gap-2">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+                        </svg>
+                        Back to Admin
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Page Selector Tabs -->
+        <div class="flex flex-wrap gap-3 bg-white dark:bg-slate-900 p-3 rounded-2xl border border-slate-100 dark:border-slate-800 shadow-sm">
+            {% for tab in page_tabs %}
+            <a href="{% url 'cms_page_editor' %}?page={{ tab.slug }}"
+               class="px-5 py-2.5 rounded-xl text-sm font-bold transition-all flex items-center gap-2 {% if tab.active %}bg-slate-900 dark:bg-sky-600 text-white shadow-md{% else %}bg-slate-50 dark:bg-slate-950 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800{% endif %}">
+                <span>{{ tab.label }}</span>
+                <span class="text-[11px] px-2 py-0.5 rounded-full {% if tab.active %}bg-white/20 text-white{% else %}bg-slate-200 dark:bg-slate-800 text-slate-500 dark:text-slate-400{% endif %}">
+                    {{ tab.count }}
+                </span>
+            </a>
+            {% endfor %}
+        </div>
+
+        <!-- Editor Form -->
+        <form id="cms-editor-form" method="POST" enctype="multipart/form-data" class="space-y-8"
+              x-data="{ confirmModal: false, confirmMode: 'save' }">
+            {% csrf_token %}
+            <input type="hidden" name="page" value="{{ active_page }}">
+            <input type="hidden" name="action" id="cms-action-input" x-model="confirmMode === 'reset' ? 'reset_page' : 'save_page'" value="save_page">
+
+            {% for section_name, items in sections.items %}
+            <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 md:p-8 shadow-sm border border-slate-100 dark:border-slate-800 space-y-6">
+                <div class="flex items-center justify-between pb-4 border-b border-slate-100 dark:border-slate-800">
+                    <h2 class="text-xl font-bold text-slate-800 dark:text-slate-100" style="font-family: 'Outfit', sans-serif;">
+                        {{ section_name }}
+                    </h2>
+                    <span class="text-xs font-bold uppercase tracking-wider text-slate-400">{{ items|length }} field{{ items|length|pluralize }}</span>
+                </div>
+
+                <div class="grid grid-cols-1 gap-6">
+                    {% for item in items %}
+                    <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-100 dark:border-slate-800 space-y-3">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <label class="block text-sm font-bold text-slate-800 dark:text-slate-200">
+                                {{ item.label }}
+                            </label>
+                            <span class="text-[11px] font-mono text-slate-400 bg-white dark:bg-slate-900 px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-800">
+                                {{ item.key }}
+                            </span>
+                        </div>
+
+                        {% if item.content_type == 'IMAGE' %}
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-5 items-start pt-1">
+                            <!-- Live Image Preview -->
+                            <div class="space-y-2">
+                                <div class="relative rounded-2xl overflow-hidden bg-slate-900 aspect-video border border-slate-200 dark:border-slate-700 shadow-inner flex items-center justify-center">
+                                    <img id="preview-{{ item.id }}" src="{{ item.get_value }}" alt="{{ item.label }}"
+                                         class="w-full h-full object-cover {% if not item.get_value %}hidden{% endif %}">
+                                    <span id="empty-preview-{{ item.id }}" class="text-xs font-semibold text-slate-400 {% if item.get_value %}hidden{% endif %}">
+                                        Background color only (no image)
+                                    </span>
+                                </div>
+                                <p class="text-[11px] text-slate-500 dark:text-slate-400">
+                                    {% if item.image %}
+                                        Source: <span class="font-semibold text-emerald-600 dark:text-emerald-400">Uploaded file</span>
+                                    {% elif item.image_url %}
+                                        Source: <span class="font-semibold text-sky-600 dark:text-sky-400">Image URL</span>
+                                    {% else %}
+                                        Source: <span class="font-semibold text-slate-500 dark:text-slate-400">Background color only</span>
+                                    {% endif %}
+                                </p>
+                            </div>
+
+                            <!-- Upload & URL Controls -->
+                            <div class="md:col-span-2 space-y-4">
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1.5">
+                                        Upload New Image
+                                    </label>
+                                    <input type="file" name="image_file_{{ item.id }}" accept="image/*"
+                                           onchange="previewCmsImage(this, 'preview-{{ item.id }}')"
+                                           class="block w-full text-sm text-slate-600 dark:text-slate-300 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-sky-50 dark:file:bg-sky-900/30 file:text-sky-700 dark:file:text-sky-300 hover:file:bg-sky-100 cursor-pointer">
+                                </div>
+
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1.5">
+                                        Or External Image URL
+                                    </label>
+                                    <input type="url" name="image_url_{{ item.id }}" value="{{ item.image_url }}"
+                                           placeholder="https://..."
+                                           oninput="previewCmsUrl(this.value, 'preview-{{ item.id }}')"
+                                           class="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-2.5 text-sm text-slate-800 dark:text-slate-200 outline-none focus:ring-2 focus:ring-sky-500">
+                                </div>
+
+                                <div class="flex flex-wrap items-center gap-5 pt-1">
+                                    {% if item.image %}
+                                    <label class="inline-flex items-center gap-2 text-xs font-semibold text-amber-600 dark:text-amber-400 cursor-pointer">
+                                        <input type="checkbox" name="clear_upload_{{ item.id }}" value="1" class="rounded border-slate-300 text-amber-600 focus:ring-amber-500">
+                                        Remove uploaded file (use URL instead)
+                                    </label>
+                                    {% endif %}
+                                    <label class="inline-flex items-center gap-2 text-xs font-semibold text-slate-500 dark:text-slate-400 cursor-pointer">
+                                        <input type="checkbox" name="reset_image_{{ item.id }}" value="1"
+                                               onchange="toggleResetImagePreview(this, '{{ item.id }}')"
+                                               class="rounded border-slate-300 text-rose-600 focus:ring-rose-500">
+                                        Reset this image to default (remove image &amp; show background color)
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        {% elif item.content_type == 'TEXTAREA' %}
+                        <textarea name="text_{{ item.id }}" rows="3"
+                                  class="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-3 text-sm text-slate-800 dark:text-slate-200 outline-none focus:ring-2 focus:ring-sky-500">{{ item.text_value }}</textarea>
+
+                        {% else %}
+                        <input type="text" name="text_{{ item.id }}" value="{{ item.text_value }}"
+                               class="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-2.5 text-sm text-slate-800 dark:text-slate-200 outline-none focus:ring-2 focus:ring-sky-500">
+                        {% endif %}
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endfor %}
+
+            <!-- Action Bar -->
+            <div class="sticky bottom-4 z-30 bg-white/90 dark:bg-slate-900/90 backdrop-blur-xl border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-2xl flex flex-col sm:flex-row items-center justify-between gap-4">
+                <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">
+                    Editing <span class="font-bold text-slate-800 dark:text-slate-200">{{ active_page_label }}</span>. Changes take effect immediately upon saving.
+                </p>
+                <div class="flex items-center gap-3 w-full sm:w-auto justify-end">
+                    <button type="button"
+                            @click="confirmMode = 'reset'; confirmModal = true"
+                            class="px-5 py-3 rounded-xl border border-rose-200 dark:border-rose-900/50 text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 font-bold text-sm transition-colors">
+                        Reset Page Defaults
+                    </button>
+                    <button type="button"
+                            @click="confirmMode = 'save'; confirmModal = true"
+                            class="px-7 py-3 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-600 hover:from-sky-400 hover:to-indigo-500 text-white font-bold text-sm shadow-lg transition-all transform hover:-translate-y-0.5">
+                        Save All Changes
+                    </button>
+                </div>
+            </div>
+
+            <!-- Confirmation Pop-up Modal -->
+            <template x-teleport="body">
+                <div x-show="confirmModal"
+                     x-transition:enter="transition ease-out duration-200"
+                     x-transition:enter-start="opacity-0"
+                     x-transition:enter-end="opacity-100"
+                     x-transition:leave="transition ease-in duration-150"
+                     x-transition:leave-start="opacity-100"
+                     x-transition:leave-end="opacity-0"
+                     class="fixed inset-0 z-[9999] flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm"
+                     style="display: none;"
+                     @keydown.escape.window="confirmModal = false">
+                    <div @click.away="confirmModal = false"
+                         x-transition:enter="transition ease-out duration-200"
+                         x-transition:enter-start="opacity-0 scale-95 translate-y-2"
+                         x-transition:enter-end="opacity-100 scale-100 translate-y-0"
+                         class="w-full max-w-md bg-white dark:bg-slate-900 rounded-3xl p-6 md:p-8 shadow-2xl border border-slate-100 dark:border-slate-800 space-y-5">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-2xl flex items-center justify-center shrink-0"
+                                 :class="confirmMode === 'reset' ? 'bg-rose-50 dark:bg-rose-900/30 text-rose-600 dark:text-rose-400' : 'bg-sky-50 dark:bg-sky-900/30 text-sky-600 dark:text-sky-400'">
+                                <svg x-show="confirmMode === 'save'" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                                <svg x-show="confirmMode === 'reset'" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-extrabold text-slate-900 dark:text-slate-100" style="font-family: 'Outfit', sans-serif;"
+                                    x-text="confirmMode === 'reset' ? 'Reset Page to Defaults?' : 'Confirm Save Changes'">
+                                </h3>
+                                <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider mt-0.5">{{ active_page_label }}</p>
+                            </div>
+                        </div>
+
+                        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed"
+                           x-text="confirmMode === 'reset'
+                               ? 'This will restore all text and images on {{ active_page_label }} back to their original defaults and discard your custom edits.'
+                               : 'Are you sure you want to save and publish all changes for {{ active_page_label }}? Updates will appear on the live site immediately.'">
+                        </p>
+
+                        <div class="flex items-center justify-end gap-3 pt-2">
+                            <button type="button" @click="confirmModal = false"
+                                    class="px-5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold text-sm transition-colors">
+                                Cancel
+                            </button>
+                            <button type="button"
+                                    @click="document.getElementById('cms-action-input').value = (confirmMode === 'reset' ? 'reset_page' : 'save_page'); document.getElementById('cms-editor-form').submit();"
+                                    class="px-6 py-2.5 rounded-xl text-white font-bold text-sm shadow-lg transition-all"
+                                    :class="confirmMode === 'reset' ? 'bg-rose-600 hover:bg-rose-500' : 'bg-gradient-to-r from-sky-500 to-indigo-600 hover:from-sky-400 hover:to-indigo-500'"
+                                    x-text="confirmMode === 'reset' ? 'Yes, Reset Defaults' : 'Yes, Save Changes'">
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </template>
+        </form>
+    </div>
+</div>
+
+<script>
+function previewCmsImage(input, previewId) {
+    if (input.files && input.files[0]) {
+        const id = previewId.replace('preview-', '');
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            const img = document.getElementById(previewId);
+            const empty = document.getElementById('empty-preview-' + id);
+            if (img) {
+                img.src = e.target.result;
+                img.classList.remove('hidden');
+            }
+            if (empty) empty.classList.add('hidden');
+        };
+        reader.readAsDataURL(input.files[0]);
+    }
+}
+
+function previewCmsUrl(url, previewId) {
+    const id = previewId.replace('preview-', '');
+    const img = document.getElementById(previewId);
+    const empty = document.getElementById('empty-preview-' + id);
+    if (url && url.trim().startsWith('http')) {
+        if (img) {
+            img.src = url.trim();
+            img.classList.remove('hidden');
+        }
+        if (empty) empty.classList.add('hidden');
+    } else if (!url || !url.trim()) {
+        if (img) img.classList.add('hidden');
+        if (empty) empty.classList.remove('hidden');
+    }
+}
+
+function toggleResetImagePreview(checkbox, itemId) {
+    const img = document.getElementById('preview-' + itemId);
+    const empty = document.getElementById('empty-preview-' + itemId);
+    if (checkbox.checked) {
+        if (img) img.classList.add('hidden');
+        if (empty) empty.classList.remove('hidden');
+    } else {
+        if (img && img.getAttribute('src')) {
+            img.classList.remove('hidden');
+            if (empty) empty.classList.add('hidden');
+        }
+    }
+}
+</script>
+{% endblock %}
