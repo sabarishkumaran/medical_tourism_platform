@@ -232,7 +232,7 @@
                                     d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z">
                                 </path>
                             </svg></div>
-                        <span class="text-xl font-semibold">Transparent Pricing</span>
+                        <span class="text-xl font-semibold">{{ cms.home_diff_item1|default:"Transparent Pricing" }}</span>
                     </div>
                     <!-- 3. Concierge Packages -->
                     <div class="flex items-center gap-4 text-white hover:translate-x-2 transition-transform">
@@ -243,7 +243,7 @@
                                 </path>
                             </svg>
                         </div>
-                        <span class="text-xl font-semibold">Concierge Packages</span>
+                        <span class="text-xl font-semibold">{{ cms.home_diff_item2|default:"Concierge Packages" }}</span>
                     </div>
                     <!-- 4. Verified Doctors/Hospitals -->
                     <div class="flex items-center gap-4 text-white hover:translate-x-2 transition-transform">
@@ -253,7 +253,7 @@
                                     d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z">
                                 </path>
                             </svg></div>
-                        <span class="text-xl font-semibold">Certified doctors and Joint Commission International (JCI)-accredited hospitals</span>
+                        <span class="text-xl font-semibold">{{ cms.home_diff_item3|default:"Certified doctors and Joint Commission International (JCI)-accredited hospitals" }}</span>
                     </div>
                     <!-- 5. 24/7 Support -->
                     <div class="flex items-center gap-4 text-white hover:translate-x-2 transition-transform">
@@ -264,7 +264,7 @@
                                 </path>
                             </svg>
                         </div>
-                        <span class="text-xl font-semibold">24/7 Customer Support</span>
+                        <span class="text-xl font-semibold">{{ cms.home_diff_item4|default:"24/7 Customer Support" }}</span>
                     </div>
                 </div>
             </div>
@@ -317,7 +317,7 @@
         <div>
             <a href="{% url 'hospital_list' %}"
                class="text-sky-600 font-bold hover:text-sky-700 hover:underline">
-                View All Hospitals →
+                {{ cms.home_hospitals_cta|default:"View All Hospitals →" }}
             </a>
         </div>
     </div>
@@ -518,6 +518,7 @@
         }
     }" class="relative group px-4 max-w-7xl mx-auto">
         
+        {% if reviews %}
         <!-- Navigation Arrows -->
         <button @click="$refs.reviewsCarousel.scrollBy({ left: -400, behavior: 'smooth' })"
             x-show="canScrollLeft"
@@ -536,6 +537,7 @@
             class="absolute right-0 top-[40%] translate-x-1/2 -translate-y-1/2 z-40 bg-white dark:bg-slate-900 shadow-2xl border border-slate-100 dark:border-slate-800 p-4 rounded-full text-slate-800 dark:text-slate-200 hover:bg-sky-500 hover:text-white transition-all active:scale-90 hidden md:flex items-center justify-center">
             <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
         </button>
+        {% endif %}
 
         <!-- Scrollable container or CSS grid for testimonials -->
         <div x-ref="reviewsCarousel" @scroll.debounce.50ms="updateScrollButtons()"
@@ -572,14 +574,8 @@
                 </div>
             </div>
             {% empty %}
-            <!-- Default Placeholders -->
-            <div class="min-w-[320px] md:min-w-[400px] bg-white dark:bg-slate-900 p-8 rounded-3xl shadow-sm border border-slate-100 dark:border-slate-800 snap-center shrink-0">
-                <div class="flex text-amber-500 mb-4">{% for i in "12345"|make_list %}<svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.122-6.545L.488 6.91l6.561-.955L10 0l2.951 5.955 6.561.955-4.756 4.635 1.122 6.545z" /></svg>{% endfor %}</div>
-                <p class="text-slate-600 dark:text-slate-400 dark:text-slate-400 mb-6 italic">"The concierge service was incredible. They arranged my airport pickup, hotel, and translated everything."</p>
-                <div class="flex items-center gap-4">
-                    <div class="w-12 h-12 bg-sky-200 rounded-full flex items-center justify-center font-bold text-sky-700">SJ</div>
-                    <div><h4 class="font-bold text-slate-900 dark:text-slate-100">Sarah Jenkins</h4><span class="text-sm text-slate-500 dark:text-slate-400 dark:text-slate-400">United States</span></div>
-                </div>
+            <div class="w-full bg-white dark:bg-slate-900 p-10 rounded-3xl shadow-sm border border-slate-100 dark:border-slate-800 text-center">
+                <p class="text-slate-500 dark:text-slate-400 text-base font-medium">No patient reviews have been published yet.</p>
             </div>
             {% endfor %}
         </div>
