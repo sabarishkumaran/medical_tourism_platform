@@ -24,9 +24,8 @@ def page_editor(request):
         messages.error(request, 'Access denied. Admin or Coordinator permissions required.')
         return redirect('home')
 
-    # Self-heal if database hasn't been seeded yet
-    if not PageContent.objects.exists():
-        ensure_default_cms_content()
+    # Ensure all default blocks exist (idempotent)
+    if ensure_default_cms_content() > 0:
         invalidate_cms_cache()
 
     valid_pages = [choice[0] for choice in PageContent.PAGE_CHOICES]
