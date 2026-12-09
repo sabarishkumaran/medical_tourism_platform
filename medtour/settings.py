@@ -162,9 +162,9 @@ STATIC_ROOT = BASE_DIR / 'staticfiles'
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 # PayPal Configuration Settings
-PAYPAL_CLIENT_ID = "AbccO9cH5XB0ydGpYfDO_Rvot-s7-D8KmbbWATWnIFhrlgkbgw8upQzuD5le4vt-SdG_jNHXyrXAdSnD"
-PAYPAL_SECRET = "EL90ktHyR0OYhQoy6ysj39qhf4_JhGdCIztdkVQYBEBm9KssU4OuU7k4CNpnG8dE_zt5IylX3Zq_FwBe"
-PAYPAL_MODE = "sandbox"
+PAYPAL_CLIENT_ID = "BAAH-i7Es7p23VXugiF5ZZqJwjvmwAk69osyq5f1e1-n7hVxqxUmcIxLArIinRq9IyuPuaexcWmXLhZURA"
+PAYPAL_SECRET = "EDAtSKEj5bb7wg53t2u8QXL-TA1zx5jQouWPF5Zu7-SXCIHcbyQ4i7Ih86nsgj_roRB98QSdmOkUiuH0"
+PAYPAL_MODE = "live"
 PAYPAL_MERCHANT_EMAIL = "ootyalbum2023@gmail.com"
 DEFAULT_FROM_EMAIL = "ootyalbum2023@gmail.com"
 
