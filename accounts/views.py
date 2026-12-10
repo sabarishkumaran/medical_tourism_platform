@@ -319,7 +319,7 @@ def admin_financial_ledger(request):
     from django.db.models import Sum, Q
     
     # Patient Payments (Inflows)
-    patient_payments = Payment.objects.select_related('inquiry__patient', 'inquiry__hospital', 'inquiry__treatment').order_by('-payment_date')
+    patient_payments = Payment.objects.filter(payment_type='TREATMENT').select_related('inquiry__patient', 'inquiry__hospital', 'inquiry__treatment').order_by('-payment_date')
     total_inflows = patient_payments.filter(status__iexact='completed').aggregate(total=Sum('amount'))['total'] or 0
     
     # Fetch Top Revenue Generating Hospitals
