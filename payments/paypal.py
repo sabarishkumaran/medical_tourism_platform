@@ -5,27 +5,43 @@ from datetime import datetime, timedelta
 from dateutil.relativedelta import relativedelta
 
 logger = logging.getLogger(__name__)
+PAYPAL_TIMEOUT = 15
+
+
+def _paypal_base_url():
+    mode = getattr(settings, 'PAYPAL_MODE', 'sandbox')
+    return "https://api-m.sandbox.paypal.com" if mode == "sandbox" else "https://api-m.paypal.com"
+
+
+def _paypal_request(method, url, **kwargs):
+    """Execute a PayPal HTTP request with timeout and exception logging."""
+    kwargs.setdefault('timeout', PAYPAL_TIMEOUT)
+    try:
+        return requests.request(method, url, **kwargs)
+    except requests.RequestException as exc:
+        logger.error("PayPal request failed [%s %s]: %s", method, url, exc)
+        return None
+
 
 def get_paypal_access_token():
     """Retrieve an OAuth2 access token from PayPal."""
     client_id = getattr(settings, 'PAYPAL_CLIENT_ID', '')
     client_secret = getattr(settings, 'PAYPAL_SECRET', '')
-    mode = getattr(settings, 'PAYPAL_MODE', 'sandbox')
-    
-    base_url = "https://api-m.sandbox.paypal.com" if mode == "sandbox" else "https://api-m.paypal.com"
-    auth_url = f"{base_url}/v1/oauth2/token"
-    
-    response = requests.post(
+    auth_url = f"{_paypal_base_url()}/v1/oauth2/token"
+
+    response = _paypal_request(
+        'POST',
         auth_url,
         auth=(client_id, client_secret),
         data={"grant_type": "client_credentials"}
     )
-    
+    if response is None:
+        return None
+
     if response.status_code == 200:
         return response.json().get('access_token')
-    else:
-        logger.error(f"Failed to get PayPal token: {response.text}")
-        return None
+    logger.error(f"Failed to get PayPal token ({response.status_code}): {response.text}")
+    return None
 
 def create_paypal_order(amount, currency="USD", description="Medical Tourism Payment", return_url=None, cancel_url=None):
     """Create a one-time payment order."""
@@ -62,12 +78,12 @@ def create_paypal_order(amount, currency="USD", description="Medical Tourism Pay
             "user_action": "PAY_NOW"
         }
     
-    response = requests.post(order_url, headers=headers, json=payload)
-    if response.status_code == 201:
+    response = _paypal_request('POST', order_url, headers=headers, json=payload)
+    if response is not None and response.status_code == 201:
         return response.json()
-    else:
-        logger.error(f"Failed to create PayPal order: {response.text}")
-        return None
+    if response is not None:
+        logger.error(f"Failed to create PayPal order ({response.status_code}): {response.text}")
+    return None
 
 def capture_paypal_order(order_id):
     """Capture an approved PayPal order."""
@@ -87,12 +103,12 @@ def capture_paypal_order(order_id):
         "Authorization": f"Bearer {token}"
     }
     
-    response = requests.post(capture_url, headers=headers)
-    if response.status_code in [200, 201]:
+    response = _paypal_request('POST', capture_url, headers=headers)
+    if response is not None and response.status_code in [200, 201]:
         return response.json()
-    else:
-        logger.error(f"Failed to capture PayPal order: {response.text}")
-        return None
+    if response is not None:
+        logger.error(f"Failed to capture PayPal order ({response.status_code}): {response.text}")
+    return None
 
 def get_product_id():
     """Get or create a product ID for subscriptions."""
@@ -107,8 +123,8 @@ def get_product_id():
     }
     
     # Try to find existing product
-    resp = requests.get(product_url, headers=headers)
-    if resp.status_code == 200 and resp.json().get('products'):
+    resp = _paypal_request('GET', product_url, headers=headers)
+    if resp is not None and resp.status_code == 200 and resp.json().get('products'):
         for prod in resp.json()['products']:
             if prod['name'] == 'TeavelNTreat Hospital Subscription':
                 return prod['id']
@@ -121,8 +137,8 @@ def get_product_id():
         "category": "MEDICAL_CARE"
     }
     
-    response = requests.post(product_url, headers=headers, json=payload)
-    if response.status_code == 201:
+    response = _paypal_request('POST', product_url, headers=headers, json=payload)
+    if response is not None and response.status_code == 201:
         return response.json()['id']
     return None
 
@@ -143,8 +159,8 @@ def get_or_create_plan_id(plan_type, price):
     }
     
     # Check existing plans
-    resp = requests.get(plan_url, headers=headers)
-    if resp.status_code == 200 and resp.json().get('plans'):
+    resp = _paypal_request('GET', plan_url, headers=headers)
+    if resp is not None and resp.status_code == 200 and resp.json().get('plans'):
         for plan in resp.json()['plans']:
             if plan['name'] == f"TeavelNTreat {plan_type} Plan" and plan['status'] == 'ACTIVE':
                 return plan['id']
@@ -183,10 +199,11 @@ def get_or_create_plan_id(plan_type, price):
         }
     }
     
-    response = requests.post(plan_url, headers=headers, json=payload)
-    if response.status_code == 201:
+    response = _paypal_request('POST', plan_url, headers=headers, json=payload)
+    if response is not None and response.status_code == 201:
         return response.json()['id']
-    logger.error(f"Failed to create plan: {response.text}")
+    if response is not None:
+        logger.error(f"Failed to create plan ({response.status_code}): {response.text}")
     return None
 
 def create_paypal_subscription(plan_type, price, return_url, cancel_url):
@@ -215,10 +232,11 @@ def create_paypal_subscription(plan_type, price, return_url, cancel_url):
         }
     }
     
-    response = requests.post(sub_url, headers=headers, json=payload)
-    if response.status_code == 201:
+    response = _paypal_request('POST', sub_url, headers=headers, json=payload)
+    if response is not None and response.status_code == 201:
         return response.json()
-    logger.error(f"Failed to create subscription: {response.text}")
+    if response is not None:
+        logger.error(f"Failed to create subscription ({response.status_code}): {response.text}")
     return None
 
 def cancel_paypal_subscription(subscription_id, reason="Requested by user"):
@@ -243,7 +261,9 @@ def cancel_paypal_subscription(subscription_id, reason="Requested by user"):
         "reason": reason
     }
     
-    response = requests.post(cancel_url, headers=headers, json=payload)
+    response = _paypal_request('POST', cancel_url, headers=headers, json=payload)
+    if response is None:
+        return False
     if response.status_code == 204:
         return True
         

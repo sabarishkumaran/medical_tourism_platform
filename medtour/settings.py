@@ -177,3 +177,44 @@ EMAIL_USE_TLS = True
 EMAIL_HOST_USER = 'ootyalbum2023@gmail.com'  # Replace with your Gmail address
 EMAIL_HOST_PASSWORD = 'tqbeppenzcxfbirn' # Replace with your Gmail App Password
 
+# Persistent Payment & Error Logging
+LOG_DIR = BASE_DIR / 'logs'
+LOG_DIR.mkdir(exist_ok=True)
+
+LOGGING = {
+    'version': 1,
+    'disable_existing_loggers': False,
+    'formatters': {
+        'verbose': {
+            'format': '[{asctime}] {levelname} {name}: {message}',
+            'style': '{',
+        },
+    },
+    'handlers': {
+        'console': {
+            'class': 'logging.StreamHandler',
+            'formatter': 'verbose',
+        },
+        'payment_file': {
+            'class': 'logging.handlers.RotatingFileHandler',
+            'filename': str(LOG_DIR / 'payments.log'),
+            'maxBytes': 5 * 1024 * 1024,  # 5 MB
+            'backupCount': 5,
+            'formatter': 'verbose',
+        },
+    },
+    'loggers': {
+        'payments': {
+            'handlers': ['console', 'payment_file'],
+            'level': 'INFO',
+            'propagate': False,
+        },
+        'inquiries': {
+            'handlers': ['console', 'payment_file'],
+            'level': 'WARNING',
+            'propagate': False,
+        },
+    },
+}
+
+

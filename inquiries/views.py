@@ -592,6 +592,25 @@ def get_payment_details(inquiry, payment_choice, request_post):
 
 from django.http import JsonResponse
 import json
+import logging
+
+payment_logger = logging.getLogger('inquiries')
+
+
+def _record_failed_payment(inquiry, user, amount, order_id, reason):
+    """Persist failed payment attempts for admin tracking and audit trail."""
+    from payments.models import Payment
+    from .utils import log_inquiry_event
+    payment_logger.error("Payment failed for Inquiry #%s (order=%s): %s", inquiry.id, order_id or 'N/A', reason)
+    Payment.objects.create(
+        inquiry=inquiry,
+        amount=amount or 0,
+        currency="USD",
+        status="Failed",
+        payment_type='TREATMENT',
+        paypal_order_id=order_id or None,
+    )
+    log_inquiry_event(inquiry, user, "Payment Failed", f"{reason} (Order: {order_id or 'N/A'})")
 
 @login_required
 def create_payment_order(request, inquiry_id):
@@ -623,6 +642,7 @@ def create_payment_order(request, inquiry_id):
         approve_url = next((link['href'] for link in order_res.get('links', []) if link['rel'] == 'approve'), '')
         return JsonResponse({'orderID': order_res['id'], 'approve_url': approve_url})
     else:
+        _record_failed_payment(inquiry, request.user, details['amount_to_pay'], None, "Failed to create PayPal order.")
         return JsonResponse({'error': 'Failed to create PayPal order'}, status=500)
 
 @login_required
@@ -636,6 +656,10 @@ def payment_return(request, inquiry_id):
         return redirect('view_inquiry', inquiry_id=inquiry.uuid)
         
     if token:
+        from payments.models import Payment
+        if Payment.objects.filter(paypal_order_id=token, status='Completed').exists():
+            return redirect('view_inquiry', inquiry_id=inquiry.uuid)
+
         from payments.paypal import capture_paypal_order
         capture_res = capture_paypal_order(token)
         if capture_res and capture_res.get('status') == 'COMPLETED':
@@ -682,6 +706,11 @@ def payment_return(request, inquiry_id):
             from django.contrib import messages
             messages.success(request, "Payment completed successfully via PayPal!")
             return redirect('view_inquiry', inquiry_id=inquiry.uuid)
+        else:
+            payment_choice = request.GET.get('payment_choice', 'partial')
+            details = get_payment_details(inquiry, payment_choice, request.GET)
+            status_val = capture_res.get('status') if capture_res else 'NO_RESPONSE'
+            _record_failed_payment(inquiry, request.user, details['amount_to_pay'], token, f"PayPal redirect capture failed (status: {status_val}).")
             
     from django.contrib import messages
     messages.warning(request, "Payment was cancelled or could not be completed. No charges were made.")
@@ -704,6 +733,10 @@ def capture_payment_order(request, inquiry_id):
     
     if not order_id:
         return JsonResponse({'error': 'Missing order ID'}, status=400)
+
+    from payments.models import Payment
+    if Payment.objects.filter(paypal_order_id=order_id, status='Completed').exists():
+        return JsonResponse({'success': True})
         
     from payments.paypal import capture_paypal_order
     capture_res = capture_paypal_order(order_id)
@@ -751,6 +784,9 @@ def capture_payment_order(request, inquiry_id):
         
         return JsonResponse({'success': True})
     else:
+        details = get_payment_details(inquiry, payment_choice, data)
+        status_val = capture_res.get('status') if capture_res else 'NO_RESPONSE'
+        _record_failed_payment(inquiry, request.user, details['amount_to_pay'], order_id, f"PayPal capture failed (status: {status_val}).")
         return JsonResponse({'error': 'Failed to capture PayPal payment'}, status=400)
 
 @login_required
