@@ -30,6 +30,7 @@ from django.urls import path, include
 from django.conf import settings
 from django.conf.urls.static import static
 from django.shortcuts import render
+from legal import views as legal_views
 
 def handler403(request, exception=None):
     return render(request, '403.html', {'message': exception}, status=403)
@@ -48,6 +49,19 @@ urlpatterns = [
     path('newsletter/', include('newsletter.urls')),
     path('legal/', include('legal.urls')),
     path('cms/', include('cms.urls')),
+
+    # Hospital & Provider Terms and Policies + Platform Role Disclaimer
+    path('providers/terms/', legal_views.provider_terms, name='provider_terms'),
+    path('providers/credentialing/', legal_views.provider_credentialing, name='provider_credentialing'),
+    path('providers/payments/', legal_views.provider_payments, name='provider_payments'),
+    path('providers/cancellations/', legal_views.provider_cancellations, name='provider_cancellations'),
+    path('providers/patient-safety/', legal_views.provider_patient_safety, name='provider_patient_safety'),
+    path('providers/data-protection/', legal_views.provider_data_protection, name='provider_data_protection'),
+    path('providers/listing-standards/', legal_views.provider_listing_standards, name='provider_listing_standards'),
+    path('providers/ethics/', legal_views.provider_ethics, name='provider_ethics'),
+    path('providers/liability/', legal_views.provider_liability, name='provider_liability'),
+    path('providers/disputes/', legal_views.provider_disputes, name='provider_disputes'),
+    path('disclaimer/', legal_views.platform_disclaimer, name='platform_disclaimer'),
     
     # Error Page Previews
     path('403/', handler403, name='preview_403'),

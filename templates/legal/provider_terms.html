@@ -1,0 +1,90 @@
+{% extends "legal/provider_policy_base.html" %}
+
+{% block policy_badge %}Provider Agreement{% endblock %}
+{% block policy_title %}1. Provider Terms of Service (Network Participation Agreement){% endblock %}
+
+{% block policy_content %}
+<div class="bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800/40 rounded-2xl p-5">
+    <p class="text-xs md:text-sm text-amber-900 dark:text-amber-200 leading-relaxed font-medium">
+        By registering, a Provider agrees to these terms and to every policy page linked from them; together they form the full agreement between the Provider and TravelNTreat.
+    </p>
+</div>
+
+<section class="border-b border-slate-100 dark:border-slate-800 pb-6">
+    <h2 class="text-lg md:text-xl font-bold text-slate-900 dark:text-slate-100 mb-3" style="font-family: 'Outfit', sans-serif;">
+        1.1 Eligibility
+    </h2>
+    <p>
+        Only legally registered hospitals, clinics and licensed practitioners in good standing in their home country may join. The person accepting these terms must be authorized to bind the Provider.
+    </p>
+</section>
+
+<section class="border-b border-slate-100 dark:border-slate-800 pb-6">
+    <h2 class="text-lg md:text-xl font-bold text-slate-900 dark:text-slate-100 mb-3" style="font-family: 'Outfit', sans-serif;">
+        1.2 Nature of the relationship
+    </h2>
+    <p>
+        TravelNTreat is an independent facilitator and marketplace. Providers are independent contractors — not employees, agents, partners or joint venturers of TravelNTreat. TravelNTreat does not practice medicine and does not direct clinical decisions.
+    </p>
+</section>
+
+<section class="border-b border-slate-100 dark:border-slate-800 pb-6">
+    <h2 class="text-lg md:text-xl font-bold text-slate-900 dark:text-slate-100 mb-3" style="font-family: 'Outfit', sans-serif;">
+        1.3 Provider responsibilities
+    </h2>
+    <p class="mb-3">The Provider will:</p>
+    <ul class="list-disc pl-6 space-y-2">
+        <li>Deliver all care to the standard of its accreditation and local law.</li>
+        <li>Make every clinical decision independently, including whether a Patient is a suitable candidate.</li>
+        <li>Obtain informed consent directly from each Patient, in a language the Patient understands.</li>
+        <li>Keep its profile, prices, doctors and accreditations accurate and current (updates within 7 days of any change).</li>
+        <li>Respond to Patient inquiries routed through the platform within 48 business hours.</li>
+        <li>Not solicit Patients introduced by TravelNTreat to book outside the platform for 24 months after introduction (non-circumvention).</li>
+    </ul>
+</section>
+
+<section class="border-b border-slate-100 dark:border-slate-800 pb-6">
+    <h2 class="text-lg md:text-xl font-bold text-slate-900 dark:text-slate-100 mb-3" style="font-family: 'Outfit', sans-serif;">
+        1.4 TravelNTreat responsibilities
+    </h2>
+    <p>
+        TravelNTreat will list the Provider, route inquiries and records securely, coordinate non-clinical logistics where offered, collect and remit payments per the <a href="{% url 'provider_payments' %}" class="text-sky-600 hover:text-sky-500 underline font-medium">Payments page</a>, and give 30 days’ notice of material changes to these terms.
+    </p>
+</section>
+
+<section class="border-b border-slate-100 dark:border-slate-800 pb-6">
+    <h2 class="text-lg md:text-xl font-bold text-slate-900 dark:text-slate-100 mb-3" style="font-family: 'Outfit', sans-serif;">
+        1.5 Term
+    </h2>
+    <p>
+        The agreement starts on acceptance and renews every 12 months unless terminated under the <a href="{% url 'provider_disputes' %}" class="text-sky-600 hover:text-sky-500 underline font-medium">Complaints, Suspension &amp; Termination page</a>.
+    </p>
+</section>
+
+<section class="border-b border-slate-100 dark:border-slate-800 pb-6">
+    <h2 class="text-lg md:text-xl font-bold text-slate-900 dark:text-slate-100 mb-3" style="font-family: 'Outfit', sans-serif;">
+        1.6 Governing law
+    </h2>
+    <p>
+        These terms are governed by the laws of the State of North Carolina, USA, without regard to its conflict-of-law rules. Disputes follow the process on the <a href="{% url 'provider_disputes' %}" class="text-sky-600 hover:text-sky-500 underline font-medium">Complaints page</a>; unresolved disputes go to binding arbitration under AAA rules seated in Charlotte, North Carolina, conducted in English.
+    </p>
+</section>
+
+<section class="border-b border-slate-100 dark:border-slate-800 pb-6">
+    <h2 class="text-lg md:text-xl font-bold text-slate-900 dark:text-slate-100 mb-3" style="font-family: 'Outfit', sans-serif;">
+        1.7 Changes
+    </h2>
+    <p>
+        We may update these terms with 30 days’ written notice. Continued participation after the effective date means acceptance.
+    </p>
+</section>
+
+<section>
+    <h2 class="text-lg md:text-xl font-bold text-slate-900 dark:text-slate-100 mb-3" style="font-family: 'Outfit', sans-serif;">
+        1.8 Order of precedence
+    </h2>
+    <p>
+        If a signed Provider agreement conflicts with these web terms, the signed agreement controls.
+    </p>
+</section>
+{% endblock %}

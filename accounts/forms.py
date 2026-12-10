@@ -29,6 +29,8 @@ class RegisterForm(UserCreationForm):
     hospital_address = forms.CharField(required=False)
     hospital_description = forms.CharField(required=False, widget=forms.Textarea)
     hospital_established_year = forms.IntegerField(required=False)
+    hospital_beds_count = forms.IntegerField(required=False, min_value=1)
+    hospital_international_patients = forms.IntegerField(required=False, min_value=0)
     hospital_certificate = forms.FileField(required=False)
     hospital_accreditation = forms.ChoiceField(choices=Hospital.ACCREDITATION_CHOICES, required=False)
 
@@ -92,6 +94,10 @@ class RegisterForm(UserCreationForm):
                 self.add_error('hospital_description', 'This field is required for hospitals.')
             if not cleaned_data.get('hospital_established_year'):
                 self.add_error('hospital_established_year', 'This field is required for hospitals.')
+            if cleaned_data.get('hospital_beds_count') is None:
+                self.add_error('hospital_beds_count', 'Please enter the number of beds.')
+            if cleaned_data.get('hospital_international_patients') is None:
+                self.add_error('hospital_international_patients', 'Please enter the annual international patients count.')
             if not self.files.get('hospital_certificate'):
                 self.add_error('hospital_certificate', 'Certificate document is mandatory for hospitals.')
             if not cleaned_data.get('hospital_accreditation'):
@@ -172,6 +178,12 @@ class ProfileForm(forms.ModelForm):
             self.fields['hospital_description'] = forms.CharField(
                 initial=self.instance.hospital.description, label="Description", widget=forms.Textarea
             )
+            self.fields['hospital_beds_count'] = forms.IntegerField(
+                initial=self.instance.hospital.beds_count, label="Total Beds", min_value=1
+            )
+            self.fields['hospital_international_patients'] = forms.IntegerField(
+                initial=self.instance.hospital.international_patients, label="International Patients", min_value=0
+            )
 
         # If the user is a patient, show patient-specific fields
         elif hasattr(self.instance, 'patientprofile'):
@@ -199,6 +211,10 @@ class ProfileForm(forms.ModelForm):
             hospital.address = self.cleaned_data.get('hospital_address')
             hospital.city = self.cleaned_data.get('hospital_city')
             hospital.description = self.cleaned_data.get('hospital_description')
+            if self.cleaned_data.get('hospital_beds_count') is not None:
+                hospital.beds_count = self.cleaned_data.get('hospital_beds_count')
+            if self.cleaned_data.get('hospital_international_patients') is not None:
+                hospital.international_patients = self.cleaned_data.get('hospital_international_patients')
             hospital.save()
         elif hasattr(user, 'patientprofile'):
             profile = user.patientprofile
