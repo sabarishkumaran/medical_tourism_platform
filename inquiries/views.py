@@ -391,17 +391,21 @@ def inquiry_detail(request, inquiry_id):
         if days_remaining < required_days:
             ticket_upload_allowed = False
             
-    # Calculate Required Total
-    base_price = 0
+    # Calculate Required Total (always use full quote/package/budget price for Quoted Amount & Balance Due)
+    current_visit_price = 0
+    total_quote_base = 0
     if quote:
         sitting = quote.sittings.filter(sitting_number=inquiry.current_sitting_number).first()
-        base_price = sitting.price if sitting else quote.price
+        current_visit_price = sitting.price if sitting else quote.price
+        total_quote_base = quote.price
     elif inquiry.package:
-        base_price = inquiry.package.price
+        current_visit_price = inquiry.package.price
+        total_quote_base = inquiry.package.price
     else:
-        base_price = inquiry.budget or 0
+        current_visit_price = inquiry.budget or 0
+        total_quote_base = inquiry.budget or 0
         
-    required_total = float(base_price) + float(inquiry.service_fees_total)
+    required_total = float(total_quote_base) + float(inquiry.service_fees_total)
     balance_amount = max(0, required_total - float(inquiry.total_amount_paid))
             
     from django.conf import settings
@@ -413,6 +417,7 @@ def inquiry_detail(request, inquiry_id):
         "ticket_upload_allowed": ticket_upload_allowed,
         "current_date": current_date,
         "required_total": required_total,
+        "current_visit_price": float(current_visit_price),
         "balance_amount": balance_amount,
         "paypal_client_id": getattr(settings, 'PAYPAL_CLIENT_ID', '')
     })
@@ -571,8 +576,9 @@ def get_payment_details(inquiry, payment_choice, request_post):
         amount_to_pay = float(base_price) + float(service_fees)
         payment_status = 'FULL'
     else:
-        amount_to_pay = 100.00 + float(service_fees)
-        payment_status = 'PARTIAL'
+        deposit = min(100.00, float(base_price))
+        amount_to_pay = deposit + float(service_fees)
+        payment_status = 'FULL' if amount_to_pay >= (float(base_price) + float(service_fees)) and float(base_price) > 0 else 'PARTIAL'
         
     return {
         'amount_to_pay': amount_to_pay,
@@ -659,6 +665,16 @@ def payment_return(request, inquiry_id):
                 paypal_payer_id=payer_id
             )
             
+            quote_obj = inquiry.quote_set.order_by('-created_at').first()
+            total_base = float(quote_obj.price) if quote_obj else float(inquiry.package.price if inquiry.package else (inquiry.budget or 0))
+            total_req = total_base + float(inquiry.service_fees_total)
+            total_paid = float(inquiry.total_amount_paid)
+            if total_req > 0 and total_paid >= total_req:
+                inquiry.payment_status = 'FULL'
+            elif total_paid > 0:
+                inquiry.payment_status = 'PARTIAL'
+            inquiry.save(update_fields=['payment_status'])
+            
             from .utils import log_inquiry_event, send_payment_receipt
             log_inquiry_event(inquiry, request.user, "Payment Successful", f"Patient completed {payment_choice} payment of ${details['amount_to_pay']:.2f} via PayPal redirect.")
             send_payment_receipt(inquiry, details['amount_to_pay'], payment_choice)
@@ -718,6 +734,16 @@ def capture_payment_order(request, inquiry_id):
             paypal_order_id=order_id,
             paypal_payer_id=payer_id
         )
+
+        quote_obj = inquiry.quote_set.order_by('-created_at').first()
+        total_base = float(quote_obj.price) if quote_obj else float(inquiry.package.price if inquiry.package else (inquiry.budget or 0))
+        total_req = total_base + float(inquiry.service_fees_total)
+        total_paid = float(inquiry.total_amount_paid)
+        if total_req > 0 and total_paid >= total_req:
+            inquiry.payment_status = 'FULL'
+        elif total_paid > 0:
+            inquiry.payment_status = 'PARTIAL'
+        inquiry.save(update_fields=['payment_status'])
         
         from .utils import log_inquiry_event, send_payment_receipt
         log_inquiry_event(inquiry, request.user, "Payment Successful", f"Patient completed {payment_choice} payment of ${details['amount_to_pay']:.2f} successfully via PayPal.")
@@ -1269,20 +1295,20 @@ def cancel_and_refund_inquiry(request, inquiry_id):
 @login_required
 def book_next_sitting(request, inquiry_id):
     if request.user.role != 'PATIENT':
-        raise PermissionDenied('Only patients can book sittings.')
+        raise PermissionDenied('Only patients can book visits.')
         
     inquiry = get_object_or_404(Inquiry, uuid=inquiry_id, patient=request.user)
     
     if inquiry.status != 'AWAITING_NEXT_SITTING':
         from django.contrib import messages
-        messages.error(request, 'This inquiry is not awaiting a new sitting.')
+        messages.error(request, 'This inquiry is not awaiting a new visit.')
         return redirect('view_inquiry', inquiry_id=inquiry.uuid)
         
     from .models import Quote
     quote = Quote.objects.filter(inquiry=inquiry).first()
     if not quote or inquiry.current_sitting_number >= quote.sittings.count():
         from django.contrib import messages
-        messages.error(request, 'No more sittings available.')
+        messages.error(request, 'No more visits available.')
         return redirect('view_inquiry', inquiry_id=inquiry.uuid)
         
     inquiry.current_sitting_number += 1
@@ -1290,11 +1316,13 @@ def book_next_sitting(request, inquiry_id):
     inquiry.travel_date = None
     inquiry.save()
     
+    from .templatetags.inquiry_extras import visit_ordinal
+    visit_label = visit_ordinal(inquiry.current_sitting_number)
     from .utils import log_inquiry_event
-    log_inquiry_event(inquiry, request.user, "Next Sitting Booked", f"Patient started booking Sitting {inquiry.current_sitting_number}.")
+    log_inquiry_event(inquiry, request.user, "Next Visit Booked", f"Patient started booking {visit_label}.")
     
     from django.contrib import messages
-    messages.success(request, f'You are now booking Sitting {inquiry.current_sitting_number}. Please set your travel date.')
+    messages.success(request, f'You are now booking your {visit_label}. Please set your travel date.')
     return redirect('edit_confirmation', inquiry_id=inquiry.uuid)
 
 @login_required
@@ -1321,12 +1349,11 @@ def record_offline_payment(request, inquiry_id):
         messages.error(request, "Invalid amount.")
         return redirect('view_inquiry', inquiry_id=inquiry.uuid)
         
-    # Calculate required total (budget) before accepting payment
+    # Calculate required total (full quote/package/budget) before accepting payment
     base_price = 0
     quote = inquiry.quote_set.order_by('-created_at').first()
     if quote:
-        sitting = quote.sittings.filter(sitting_number=inquiry.current_sitting_number).first()
-        base_price = sitting.price if sitting else quote.price
+        base_price = quote.price
     elif inquiry.package:
         base_price = inquiry.package.price
     else:
@@ -1350,9 +1377,9 @@ def record_offline_payment(request, inquiry_id):
     )
     
     # Check if total paid is now enough for FULL
-    if float(inquiry.total_amount_paid) >= required_total:
+    if float(inquiry.total_amount_paid) >= required_total and required_total > 0:
         inquiry.payment_status = 'FULL'
-    elif float(inquiry.total_amount_paid) > 0 and inquiry.payment_status == 'UNPAID':
+    elif float(inquiry.total_amount_paid) > 0:
         inquiry.payment_status = 'PARTIAL'
         
     inquiry.booking_confirmed = True

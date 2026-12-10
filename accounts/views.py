@@ -408,6 +408,8 @@ def register(request):
                     address=form.cleaned_data.get('hospital_address'),
                     description=form.cleaned_data.get('hospital_description'),
                     established_year=form.cleaned_data.get('hospital_established_year'),
+                    beds_count=form.cleaned_data.get('hospital_beds_count') or 100,
+                    international_patients=form.cleaned_data.get('hospital_international_patients') or 0,
                     certificate=form.cleaned_data.get('hospital_certificate'),
                     accreditation=form.cleaned_data.get('hospital_accreditation'),
                     status='PENDING'
@@ -478,6 +480,8 @@ def register(request):
                     'hospital_address': 'Complete Address',
                     'hospital_description': 'Description / Specialities',
                     'hospital_established_year': 'Est. Year',
+                    'hospital_beds_count': 'Total Beds',
+                    'hospital_international_patients': 'International Patients',
                     'hospital_certificate': 'Accreditation Certificate',
                 }
                 
@@ -992,13 +996,14 @@ def admin_global_config(request):
         # 1. Add Country
         if action == 'add_country':
             name = request.POST.get('name', '').strip()
-            code = request.POST.get('code', '').strip()
+            code = request.POST.get('code', '').strip().upper()
             if name:
-                c, created = Country.objects.get_or_create(name=name, defaults={'code': code})
-                if created:
-                    messages.success(request, f"Country '{name}' added successfully.")
+                existing = Country.objects.filter(name__iexact=name).first()
+                if existing:
+                    messages.error(request, f"Destination country '{existing.name}' already exists.")
                 else:
-                    messages.info(request, f"Country '{name}' already exists.")
+                    Country.objects.create(name=name, code=code)
+                    messages.success(request, f"Destination country '{name}' added successfully.")
             else:
                 messages.error(request, "Country name is required.")
 
@@ -1013,13 +1018,14 @@ def admin_global_config(request):
         # 3. Add Accreditation
         elif action == 'add_accreditation':
             name = request.POST.get('name', '').strip()
-            code = request.POST.get('code', '').strip()
+            code = request.POST.get('code', '').strip().upper()
             if name and code:
-                acc, created = Accreditation.objects.get_or_create(code=code, defaults={'name': name})
-                if created:
-                    messages.success(request, f"Accreditation '{name} ({code})' added successfully.")
+                existing_acc = Accreditation.objects.filter(code__iexact=code).first()
+                if existing_acc:
+                    messages.error(request, f"Accreditation code '{existing_acc.code}' already exists.")
                 else:
-                    messages.info(request, f"Accreditation code '{code}' already exists.")
+                    Accreditation.objects.create(code=code, name=name)
+                    messages.success(request, f"Accreditation '{name} ({code})' added successfully.")
             else:
                 messages.error(request, "Both Accreditation code and name are required.")
 

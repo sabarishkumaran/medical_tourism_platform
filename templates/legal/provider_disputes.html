@@ -1,0 +1,61 @@
+{% extends "legal/provider_policy_base.html" %}
+
+{% block policy_badge %}Complaints &amp; Termination{% endblock %}
+{% block policy_title %}10. Complaints, Disputes, Suspension &amp; Termination{% endblock %}
+
+{% block policy_content %}
+<div class="bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800/40 rounded-2xl p-5">
+    <p class="text-xs md:text-sm text-amber-900 dark:text-amber-200 leading-relaxed font-medium">
+        Patient complaints get a Provider response within 5 business days, and unresolved disputes move through three set stages before arbitration.
+    </p>
+</div>
+
+<section class="border-b border-slate-100 dark:border-slate-800 pb-6">
+    <h2 class="text-lg md:text-xl font-bold text-slate-900 dark:text-slate-100 mb-3" style="font-family: 'Outfit', sans-serif;">
+        10.1 Patient complaints
+    </h2>
+    <ol class="list-decimal pl-6 space-y-2">
+        <li>TravelNTreat logs the complaint and forwards it to the Provider within 2 business days.</li>
+        <li>The Provider responds in writing to the Patient and TravelNTreat within 5 business days, with a proposed resolution.</li>
+        <li>If unresolved within 30 days, TravelNTreat may ask an independent medical reviewer to assess clinical complaints. Both parties consider the reviewer’s opinion in good faith.</li>
+        <li>Patients keep every legal right they have in the Provider’s country and their own; this process does not replace them.</li>
+    </ol>
+</section>
+
+<section class="border-b border-slate-100 dark:border-slate-800 pb-6">
+    <h2 class="text-lg md:text-xl font-bold text-slate-900 dark:text-slate-100 mb-3" style="font-family: 'Outfit', sans-serif;">
+        10.2 Disputes between TravelNTreat and a Provider
+    </h2>
+    <p>
+        Written notice &rarr; good-faith negotiation between senior managers for 30 days &rarr; mediation for 30 days &rarr; binding arbitration under <a href="{% url 'provider_terms' %}" class="text-sky-600 hover:text-sky-500 underline font-medium">section 1.6</a>.
+    </p>
+</section>
+
+<section class="border-b border-slate-100 dark:border-slate-800 pb-6">
+    <h2 class="text-lg md:text-xl font-bold text-slate-900 dark:text-slate-100 mb-3" style="font-family: 'Outfit', sans-serif;">
+        10.3 Suspension
+    </h2>
+    <p>
+        TravelNTreat may suspend a listing immediately, pending review, if: a license, accreditation or insurance lapses; a serious adverse event or credible safety complaint is reported; fraud or falsified documents are suspected; or payments are more than 30 days overdue. Patients already booked are contacted and helped to rebook or be refunded.
+    </p>
+</section>
+
+<section class="border-b border-slate-100 dark:border-slate-800 pb-6">
+    <h2 class="text-lg md:text-xl font-bold text-slate-900 dark:text-slate-100 mb-3" style="font-family: 'Outfit', sans-serif;">
+        10.4 Termination
+    </h2>
+    <ul class="list-disc pl-6 space-y-2">
+        <li><strong>For convenience:</strong> either party, with 60 days’ written notice.</li>
+        <li><strong>For cause:</strong> immediately, for breach of the <a href="{% url 'provider_ethics' %}" class="text-sky-600 hover:text-sky-500 underline font-medium">Ethics page</a>, falsified credentials, loss of license, or a material breach not fixed within 15 days of notice.</li>
+    </ul>
+</section>
+
+<section>
+    <h2 class="text-lg md:text-xl font-bold text-slate-900 dark:text-slate-100 mb-3" style="font-family: 'Outfit', sans-serif;">
+        10.5 After termination
+    </h2>
+    <p>
+        The Provider completes treatment and aftercare for Patients already booked (or refunds them in full), pays commissions earned, honors the non-circumvention clause, and returns data per <a href="{% url 'provider_data_protection' %}" class="text-sky-600 hover:text-sky-500 underline font-medium">section 6.8</a>. Sections on fees owed, indemnity, liability, confidentiality, data protection and dispute resolution survive termination.
+    </p>
+</section>
+{% endblock %}

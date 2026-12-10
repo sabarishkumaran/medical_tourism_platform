@@ -15,7 +15,7 @@ class Inquiry(models.Model):
         ("QUOTE_SENT", "Quote Sent"),
         ("CONFIRMED", "Confirmed"),
         ("PAYMENT_LINK_SENT", "Payment Link Sent"),
-        ("AWAITING_NEXT_SITTING", "Awaiting Next Sitting"),
+        ("AWAITING_NEXT_SITTING", "Awaiting Next Visit"),
         ("COMPLETED", "Completed"),
         ("CANCELLED_REFUNDED", "Cancelled & Refunded"),
     ]

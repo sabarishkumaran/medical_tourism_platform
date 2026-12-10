@@ -129,12 +129,18 @@
                             sittings: {% if quote_already_sent %}[{% for sitting in quote.sittings.all %}{ desc: '{{ sitting.description|escapejs }}', price: '{{ sitting.price }}' }{% if not forloop.last %},{% endif %}{% endfor %}]{% else %}[{ desc: 'Initial Treatment', price: '' }]{% endif %},
                             addSitting() { this.sittings.push({ desc: '', price: '' }); },
                             removeSitting(index) { if (this.sittings.length > 1) this.sittings.splice(index, 1); },
+                            ordinalVisit(n) {
+                                const mod100 = n % 100;
+                                if (mod100 >= 11 && mod100 <= 13) return n + 'th Visit';
+                                const suffix = {1: 'st', 2: 'nd', 3: 'rd'}[n % 10] || 'th';
+                                return n + suffix + ' Visit';
+                            },
                             get total() { return this.sittings.reduce((sum, s) => sum + (parseFloat(s.price) || 0), 0); }
                         }">
                             <div class="flex items-center justify-between mb-4">
-                                <label class="block text-xs font-bold text-slate-500 dark:text-slate-400 dark:text-slate-400 uppercase tracking-wider group-focus-within:text-sky-600 transition-colors">Treatment Sittings & Pricing</label>
+                                <label class="block text-xs font-bold text-slate-500 dark:text-slate-400 dark:text-slate-400 uppercase tracking-wider group-focus-within:text-sky-600 transition-colors">Treatment Visits &amp; Pricing</label>
                                 {% if not quote_already_sent %}
-                                <button type="button" @click="addSitting()" class="text-xs font-bold text-sky-600 hover:text-sky-700 bg-sky-50 dark:bg-sky-900/20 px-3 py-1 rounded-full">+ Add Sitting</button>
+                                <button type="button" @click="addSitting()" class="text-xs font-bold text-sky-600 hover:text-sky-700 bg-sky-50 dark:bg-sky-900/20 px-3 py-1 rounded-full">+ Add Visit</button>
                                 {% endif %}
                             </div>
                             
@@ -144,7 +150,7 @@
                                         <div class="flex-1 space-y-4">
                                             <div class="flex items-center gap-2 mb-2">
                                                 <div class="w-6 h-6 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400 dark:text-slate-400 flex items-center justify-center text-xs font-bold" x-text="index + 1"></div>
-                                                <span class="text-sm font-bold text-slate-700 dark:text-slate-300">Sitting <span x-text="index + 1"></span></span>
+                                                <span class="text-sm font-bold text-slate-700 dark:text-slate-300" x-text="ordinalVisit(index + 1)"></span>
                                             </div>
                                             <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
                                                 <div class="md:col-span-2">

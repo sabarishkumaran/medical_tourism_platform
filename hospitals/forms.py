@@ -83,7 +83,7 @@ class TreatmentPackageForm(forms.ModelForm):
         sittings = self.cleaned_data.get('sittings_required')
         if sittings is not None:
             if sittings <= 0 or sittings > 100:
-                raise forms.ValidationError("Sittings required must be between 1 and 100.")
+                raise forms.ValidationError("Visits required must be between 1 and 100.")
         return sittings
 
     def save(self, commit=True):

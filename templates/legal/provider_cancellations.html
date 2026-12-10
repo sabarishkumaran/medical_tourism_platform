@@ -1,0 +1,100 @@
+{% extends "legal/provider_policy_base.html" %}
+
+{% block policy_badge %}Cancellations &amp; Refunds{% endblock %}
+{% block policy_title %}4. Cancellation, Rescheduling &amp; Refund Policy (Providers){% endblock %}
+
+{% block policy_content %}
+<div class="bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800/40 rounded-2xl p-5">
+    <p class="text-xs md:text-sm text-amber-900 dark:text-amber-200 leading-relaxed font-medium">
+        Refunds follow the schedule below unless the Provider’s own published policy is more generous to the Patient, in which case the more generous policy applies.
+    </p>
+</div>
+
+<section class="border-b border-slate-100 dark:border-slate-800 pb-6">
+    <h2 class="text-lg md:text-xl font-bold text-slate-900 dark:text-slate-100 mb-4" style="font-family: 'Outfit', sans-serif;">
+        4.1 Patient cancellation schedule (minimum standard every Provider must honor)
+    </h2>
+    <div class="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-700">
+        <table class="min-w-full text-left text-xs md:text-sm">
+            <thead class="bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-slate-100 font-bold">
+                <tr>
+                    <th class="px-4 py-3">When the Patient cancels</th>
+                    <th class="px-4 py-3">Refund of amounts paid</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 dark:divide-slate-700">
+                <tr>
+                    <td class="px-4 py-3 font-medium">More than 30 days before the procedure</td>
+                    <td class="px-4 py-3">100% of deposit, less non-refundable third-party costs already incurred</td>
+                </tr>
+                <tr>
+                    <td class="px-4 py-3 font-medium">14–30 days before</td>
+                    <td class="px-4 py-3">75% of deposit</td>
+                </tr>
+                <tr>
+                    <td class="px-4 py-3 font-medium">Fewer than 14 days before</td>
+                    <td class="px-4 py-3">50% of deposit</td>
+                </tr>
+                <tr>
+                    <td class="px-4 py-3 font-medium">After arrival, before treatment starts</td>
+                    <td class="px-4 py-3">Deposit less documented costs of consultation and tests performed</td>
+                </tr>
+                <tr>
+                    <td class="px-4 py-3 font-medium">Provider finds Patient medically unsuitable (at any time)</td>
+                    <td class="px-4 py-3">100% of treatment fees, less only consultation and tests actually performed</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<section class="border-b border-slate-100 dark:border-slate-800 pb-6">
+    <h2 class="text-lg md:text-xl font-bold text-slate-900 dark:text-slate-100 mb-3" style="font-family: 'Outfit', sans-serif;">
+        4.2 Provider cancellation
+    </h2>
+    <p class="mb-3">
+        If the Provider cancels or cannot perform the procedure for non-medical reasons (such as surgeon unavailability, a scheduling error, or equipment failure), the Patient receives a 100% refund of treatment fees. In addition, the Patient may choose one of the following:
+    </p>
+    <div class="space-y-3 pl-2 mb-3">
+        <p><strong>(a) Reimbursement.</strong> The Provider reimburses the Patient’s reasonable, documented costs for lodging, meals, and the economy-class return flight home, for the Patient and one companion, that are not otherwise refundable.</p>
+        <p><strong>(b) Rescheduling.</strong> The Provider reschedules the procedure within 90 days at the same treatment price. The Provider also pays the reasonable, documented costs caused by the delay: extra lodging and meals, and any flight change fees or new economy-class return flight, for the Patient and one companion.</p>
+    </div>
+    <p>The Patient must make this choice in writing within 14 days of the cancellation.</p>
+</section>
+
+<section class="border-b border-slate-100 dark:border-slate-800 pb-6">
+    <h2 class="text-lg md:text-xl font-bold text-slate-900 dark:text-slate-100 mb-3" style="font-family: 'Outfit', sans-serif;">
+        4.3 Rescheduling
+    </h2>
+    <p>
+        Patients may reschedule once free of charge with at least 14 days’ notice. The Provider must offer an alternative date within 60 days when it initiates a reschedule.
+    </p>
+</section>
+
+<section class="border-b border-slate-100 dark:border-slate-800 pb-6">
+    <h2 class="text-lg md:text-xl font-bold text-slate-900 dark:text-slate-100 mb-3" style="font-family: 'Outfit', sans-serif;">
+        4.4 Force majeure
+    </h2>
+    <p>
+        For events outside either party’s control (natural disaster, war, epidemic, travel bans, government action), the Patient may reschedule within 12 months or receive a refund less documented costs already incurred.
+    </p>
+</section>
+
+<section class="border-b border-slate-100 dark:border-slate-800 pb-6">
+    <h2 class="text-lg md:text-xl font-bold text-slate-900 dark:text-slate-100 mb-3" style="font-family: 'Outfit', sans-serif;">
+        4.5 Refund timing
+    </h2>
+    <p>
+        Approved refunds are paid within 14 business days, in the original payment method. In the escrow model TravelNTreat issues the refund and offsets it against amounts owed to the Provider.
+    </p>
+</section>
+
+<section>
+    <h2 class="text-lg md:text-xl font-bold text-slate-900 dark:text-slate-100 mb-3" style="font-family: 'Outfit', sans-serif;">
+        4.6 Travel services
+    </h2>
+    <p>
+        Flights, hotels and visas booked by third parties follow those suppliers’ terms. TravelNTreat recommends Patients buy travel and medical-complication insurance.
+    </p>
+</section>
+{% endblock %}

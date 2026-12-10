@@ -36,24 +36,24 @@
                 <h2 class="text-lg md:text-xl font-bold text-slate-900 dark:text-slate-100 mb-3" style="font-family: 'Outfit', sans-serif;">
                     2. Information we collect
                 </h2>
-                <div class="space-y-3 mt-3">
-                    <div class="bg-slate-50 dark:bg-slate-950 p-4 rounded-xl">
-                        <strong class="text-slate-900 dark:text-slate-100 font-semibold block mb-1">Information you give us:</strong>
-                        <p class="text-sm">Name, email, phone, date of birth, country, passport/travel details where needed for travel bookings, payment details (processed by our payment provider; we do not store full card numbers), messages, and reviews.</p>
-                    </div>
-                    <div class="bg-slate-50 dark:bg-slate-950 p-4 rounded-xl border-l-4 border-amber-500">
-                        <strong class="text-slate-900 dark:text-slate-100 font-semibold block mb-1">Health information you choose to share (Sensitive Data):</strong>
-                        <p class="text-sm">Medical history, diagnoses, medications, allergies, images, test results, treatment interests, and records you upload. This is sensitive data.</p>
-                    </div>
-                    <div class="bg-slate-50 dark:bg-slate-950 p-4 rounded-xl">
-                        <strong class="text-slate-900 dark:text-slate-100 font-semibold block mb-1">Information collected automatically:</strong>
-                        <p class="text-sm">IP address, device and browser type, pages viewed, referral source, approximate location, and cookie and similar-technology data (see <a href="{% url 'legal:cookie_policy' %}" class="text-sky-600 hover:text-sky-500 underline font-medium">Cookie Policy</a>).</p>
-                    </div>
-                    <div class="bg-slate-50 dark:bg-slate-950 p-4 rounded-xl">
-                        <strong class="text-slate-900 dark:text-slate-100 font-semibold block mb-1">Information from others:</strong>
-                        <p class="text-sm">Providers (appointment status, quotes, treatment summaries you authorize), travel suppliers, payment processors, and identity or fraud-prevention services.</p>
-                    </div>
-                </div>
+                <ul class="list-disc list-inside space-y-2.5 mt-3 pl-2">
+                    <li>
+                        <strong class="text-slate-900 dark:text-slate-100">Information you give us:</strong>
+                        Name, email, phone, date of birth, country, passport/travel details where needed for travel bookings, payment details (processed by our payment provider; we do not store full card numbers), messages, and reviews.
+                    </li>
+                    <li class="bg-amber-50/80 dark:bg-amber-950/30 border border-amber-200/80 dark:border-amber-800/50 rounded-xl px-3.5 py-2.5 -mx-3.5">
+                        <strong class="text-amber-950 dark:text-amber-200">Health information you choose to share (Sensitive Data):</strong>
+                        <span class="text-amber-900/90 dark:text-amber-200/90">Medical history, diagnoses, medications, allergies, images, test results, treatment interests, and records you upload. This is sensitive data.</span>
+                    </li>
+                    <li>
+                        <strong class="text-slate-900 dark:text-slate-100">Information collected automatically:</strong>
+                        IP address, device and browser type, pages viewed, referral source, approximate location, and cookie and similar-technology data (see <a href="{% url 'legal:cookie_policy' %}" class="text-sky-600 hover:text-sky-500 underline font-medium">Cookie Policy</a>).
+                    </li>
+                    <li>
+                        <strong class="text-slate-900 dark:text-slate-100">Information from others:</strong>
+                        Providers (appointment status, quotes, treatment summaries you authorize), travel suppliers, payment processors, and identity or fraud-prevention services.
+                    </li>
+                </ul>
             </section>
 
             <section class="border-b border-slate-100 dark:border-slate-800 pb-6">

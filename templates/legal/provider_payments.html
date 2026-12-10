@@ -1,0 +1,73 @@
+{% extends "legal/provider_policy_base.html" %}
+
+{% block policy_badge %}Payments &amp; Commissions{% endblock %}
+{% block policy_title %}3. Pricing, Quotes, Payments &amp; Commission Disclosure{% endblock %}
+
+{% block policy_content %}
+<div class="bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800/40 rounded-2xl p-5">
+    <p class="text-xs md:text-sm text-amber-900 dark:text-amber-200 leading-relaxed font-medium">
+        Providers quote all-in prices in writing, honor them for 60 days, and pay TravelNTreat a disclosed commission of 10% — Patients never pay a hidden markup.
+    </p>
+</div>
+
+<section class="border-b border-slate-100 dark:border-slate-800 pb-6">
+    <h2 class="text-lg md:text-xl font-bold text-slate-900 dark:text-slate-100 mb-3" style="font-family: 'Outfit', sans-serif;">
+        3.1 Quotes
+    </h2>
+    <p class="mb-3">Every quote sent through the platform must state, in USD (and local currency if different):</p>
+    <ul class="list-disc pl-6 space-y-2">
+        <li><strong>What is included:</strong> surgeon and anesthesia fees, facility and operating room, implants/devices (brand and model), standard medications, hospital nights, follow-up visits, and any bundled travel services.</li>
+        <li><strong>What is excluded, with estimated costs:</strong> extra hospital nights, blood products, ICU stay, complication management, revision surgery.</li>
+        <li><strong>The quote validity period</strong> (minimum 60 days) and the medical information it was based on.</li>
+    </ul>
+</section>
+
+<section class="border-b border-slate-100 dark:border-slate-800 pb-6">
+    <h2 class="text-lg md:text-xl font-bold text-slate-900 dark:text-slate-100 mb-3" style="font-family: 'Outfit', sans-serif;">
+        3.2 Price changes after arrival
+    </h2>
+    <p>
+        A Provider may change the quoted price only if in-person examination reveals a clinically material difference from the records submitted. The Provider must explain the change in writing, and the Patient may decline without penalty and receive a refund per the <a href="{% url 'provider_cancellations' %}" class="text-sky-600 hover:text-sky-500 underline font-medium">Cancellation page</a>. Upselling of unrelated procedures during the visit is prohibited.
+    </p>
+</section>
+
+<section class="border-b border-slate-100 dark:border-slate-800 pb-6">
+    <h2 class="text-lg md:text-xl font-bold text-slate-900 dark:text-slate-100 mb-3" style="font-family: 'Outfit', sans-serif;">
+        3.3 Payment flow
+    </h2>
+    <p class="mb-3">
+        Each Provider’s payment model (Escrow or Direct-Pay) is set in its onboarding schedule. A booking confirmation can name a different model for that booking. If no model is set, Escrow applies.
+    </p>
+    <div class="space-y-3 pl-2">
+        <p><strong>(a) Escrow Model.</strong> The patient pays TravelNTreat a deposit in the amount shown in the booking confirmation, held in a segregated account. The balance is paid at the facility or through TravelNTreat. TravelNTreat pays the Provider within 7 business days after the procedure, minus its commission.</p>
+        <p><strong>(b) Direct-Pay Model.</strong> The patient pays the Provider directly. The Provider pays TravelNTreat’s commission within 30 days of each monthly invoice.</p>
+    </div>
+</section>
+
+<section class="border-b border-slate-100 dark:border-slate-800 pb-6">
+    <h2 class="text-lg md:text-xl font-bold text-slate-900 dark:text-slate-100 mb-3" style="font-family: 'Outfit', sans-serif;">
+        3.4 Commission
+    </h2>
+    <p>
+        TravelNTreat earns 10% of the treatment price (excluding taxes and pass-through travel costs) for each Patient who books through the platform. The commission is a marketing and coordination fee, is the same rate for comparable Providers, and is disclosed to Patients on the website. Providers may not raise Patient prices on TravelNTreat above their standard self-pay rate to absorb it (price parity).
+    </p>
+</section>
+
+<section class="border-b border-slate-100 dark:border-slate-800 pb-6">
+    <h2 class="text-lg md:text-xl font-bold text-slate-900 dark:text-slate-100 mb-3" style="font-family: 'Outfit', sans-serif;">
+        3.5 Taxes and currency
+    </h2>
+    <p>
+        Each party pays its own taxes. Currency conversion uses the exchange rate applied by TravelNTreat’s payment processor on the payment date. Each party pays the fees charged by its own bank or card processor. Intermediary bank fees are paid by the party sending the payment.
+    </p>
+</section>
+
+<section>
+    <h2 class="text-lg md:text-xl font-bold text-slate-900 dark:text-slate-100 mb-3" style="font-family: 'Outfit', sans-serif;">
+        3.6 Records and audit
+    </h2>
+    <p>
+        Providers keep billing records for TravelNTreat Patients for 6 years and allow TravelNTreat to audit them on 15 days’ notice.
+    </p>
+</section>
+{% endblock %}
